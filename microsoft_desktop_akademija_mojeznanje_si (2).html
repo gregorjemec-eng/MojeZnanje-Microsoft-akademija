@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="sl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Desktop Akademija za poslovne uporabnike | MojeZnanje.si</title>
+  <meta name="description" content="24 praktičnih 45-minutnih spletnih delavnic (MDA-01 do MDA-24) za višjo produktivnost v Microsoft 365, Windows 11, Excelu, Power Platform in Copilotu. Izvajalec: Housing Co. d.o.o." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mzBlue: {
+              DEFAULT: '#004b93',
+              dark: '#003366',
+              light: '#eef5fc',
+            },
+            mzOrange: {
+              DEFAULT: '#f39200',
+              hover: '#d98000',
+              light: '#fff5e6',
+            },
+            mzBg: '#f6f8fb',
+            mzText: '#1e293b',
+            mzMuted: '#475569',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .card-visual-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    /* Print styling for Personal Learning Path */
+    @media print {
+      header, #hero, #sklopi, #katalog, #kontakt, footer, .no-print, #workshopModal, #toastContainer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #1e293b !important;
+      }
+      #preverjanje {
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      #printHeader {
+        display: flex !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mzOrange-light selection:text-mzBlue">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logo & Subtitle -->
+        <a href="#hero" class="flex items-center gap-3.5 shrink-0 group">
+          <div class="bg-white rounded-lg p-1 flex items-center">
+            <img
+              src="MZ logo.png"
+              alt="MojeZnanje.si"
+              class="h-12 w-auto object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+            />
+            <span class="hidden text-xl font-extrabold tracking-tight text-mzBlue">MojeZnanje<span class="text-mzOrange">.si</span></span>
+          </div>
+          <div class="hidden sm:block border-l border-slate-200 pl-3.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-mzOrange">Housing Co. d.o.o.</span>
+            <span class="block text-sm font-bold text-mzBlue leading-tight">Microsoft Desktop Akademija</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-mzMuted">
+          <a href="#hero" class="hover:text-mzBlue transition-colors">O programu</a>
+          <a href="#preverjanje" class="hover:text-mzBlue transition-colors">Preverjanje znanja &amp; Učna pot</a>
+          <a href="#katalog" class="hover:text-mzBlue transition-colors">Katalog 24 delavnic</a>
+          <a href="#kontakt" class="hover:text-mzBlue transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Right CTA & Selected Counter -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="scrollToLearningPath()"
+            class="inline-flex items-center gap-2 bg-mzOrange hover:bg-mzOrange-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span class="hidden sm:inline">Izdelaj učno pot</span>
+            <span class="sm:hidden">Učna pot</span>
+            <span id="headerPathCount" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 text-xs font-bold rounded-full bg-white text-mzBlue">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 rounded-lg text-mzMuted hover:text-mzBlue hover:bg-mzBlue-light transition-colors"
+            aria-label="Odpri meni"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col gap-2 text-sm font-medium text-mzMuted">
+          <a href="#hero" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-mzBlue-light hover:text-mzBlue">O programu</a>
+          <a href="#preverjanje" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-mzBlue-light hover:text-mzBlue">Preverjanje znanja &amp; Učna pot</a>
+          <a href="#katalog" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-mzBlue-light hover:text-mzBlue">Katalog 24 delavnic</a>
+          <a href="#kontakt" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-mzBlue-light hover:text-mzBlue">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-mzBlue via-[#003f7d] to-mzBlue-dark text-white">
+    <!-- Subtle decorative background circles -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-mzOrange/15 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mzOrange/20 border border-mzOrange/40 text-mzOrange-light text-xs font-bold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-mzOrange"></span>
+          PROGRAM HOUSING CO. D.O.O. • VIDEOTEKA MOJEZNANJE.SI
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+          Microsoft Desktop Akademija za poslovne uporabnike
+        </h1>
+
+        <p class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8">
+          24 praktičnih 45-minutnih spletnih delavnic (MDA-01 do MDA-24) za merljivo višjo produktivnost v Windows 11, Excelu, Wordu, PowerPointu, Teamsih, Outlooku, Power Platform in Microsoft 365 Copilotu.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="#preverjanje"
+            class="inline-flex items-center gap-2.5 bg-mzOrange hover:bg-mzOrange-hover text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Hitro preverjanje znanja (2 min)
+          </a>
+          <a
+            href="#katalog"
+            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition-all"
+          >
+            Preglej vseh 24 delavnic
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Uniform Parameters Bar (4 Cards) -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-lg bg-mzOrange/20 text-mzOrange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-blue-100">Trajanje</h3>
+          </div>
+          <p class="text-sm text-white/95 leading-relaxed">
+            <strong>45 minut</strong> na delavnico (30 min voden prikaz in struktura + 15 min praktična vaja in vprašanja)
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-lg bg-mzOrange/20 text-mzOrange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-blue-100">Oblika izvedbe</h3>
+          </div>
+          <p class="text-sm text-white/95 leading-relaxed">
+            <strong>Splet v živo (Web)</strong> + dostop do posnetka in gradiv v videoteki MojeZnanje.si
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-lg bg-mzOrange/20 text-mzOrange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-blue-100">Jezik</h3>
+          </div>
+          <p class="text-sm text-white/95 leading-relaxed">
+            <strong>Slovenščina</strong> (prilagojeno slovenskemu poslovnemu okolju in standardom Housing Co.)
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-lg bg-mzOrange/20 text-mzOrange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-blue-100">Preverjanje &amp; potrdilo</h3>
+          </div>
+          <p class="text-sm text-white/95 leading-relaxed">
+            Kratek test (3 vprašanja izbirnega tipa) in <strong>elektronsko potrdilo</strong> o udeležbi za HR evidenco
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 MODULES OVERVIEW ==================== -->
+  <section id="sklopi" class="py-16 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-mzOrange bg-mzOrange-light px-3 py-1 rounded-full mb-3">
+          Struktura programa
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-mzBlue mb-3">
+          4 tematski sklopi akademije
+        </h2>
+        <p class="text-mzMuted text-sm sm:text-base">
+          Kliknite na posamezen sklop za takojšen filtriran pregled delavnic v spodnjem katalogu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Sklop 1 -->
+        <button
+          onclick="filterByModuleAndScroll(1)"
+          class="text-left group bg-mzBg hover:bg-mzBlue-light border border-slate-200 hover:border-mzBlue/40 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-mzBlue text-white">Sklop 1</span>
+              <span class="text-xs font-semibold text-mzMuted">MDA-01 do MDA-05</span>
+            </div>
+            <h3 class="text-lg font-bold text-mzText group-hover:text-mzBlue mb-2">
+              Digitalno delovno mesto, varnost in komunikacija
+            </h3>
+            <p class="text-xs text-mzMuted leading-relaxed">
+              Windows 11, kibernetska higiena, Outlook Inbox Zero, Microsoft Teams ter OneDrive in SharePoint.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-mzBlue">
+            <span>5 delavnic</span>
+            <span class="group-hover:translate-x-1 transition-transform">Prikaži &rarr;</span>
+          </div>
+        </button>
+
+        <!-- Sklop 2 -->
+        <button
+          onclick="filterByModuleAndScroll(2)"
+          class="text-left group bg-mzBg hover:bg-mzBlue-light border border-slate-200 hover:border-mzBlue/40 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-mzBlue text-white">Sklop 2</span>
+              <span class="text-xs font-semibold text-mzMuted">MDA-06 do MDA-11</span>
+            </div>
+            <h3 class="text-lg font-bold text-mzText group-hover:text-mzBlue mb-2">
+              Excel in delo s podatki – od osnov do poročanja
+            </h3>
+            <p class="text-xs text-mzMuted leading-relaxed">
+              Pametne tabele, ključne poslovne formule, XLOOKUP, vrtilne tabele, vizualizacija in Power Query.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-mzBlue">
+            <span>6 delavnic</span>
+            <span class="group-hover:translate-x-1 transition-transform">Prikaži &rarr;</span>
+          </div>
+        </button>
+
+        <!-- Sklop 3 -->
+        <button
+          onclick="filterByModuleAndScroll(3)"
+          class="text-left group bg-mzBg hover:bg-mzBlue-light border border-slate-200 hover:border-mzBlue/40 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-mzBlue text-white">Sklop 3</span>
+              <span class="text-xs font-semibold text-mzMuted">MDA-12 do MDA-18</span>
+            </div>
+            <h3 class="text-lg font-bold text-mzText group-hover:text-mzBlue mb-2">
+              Profesionalni dokumenti, predstavitve in osebna organizacija
+            </h3>
+            <p class="text-xs text-mzMuted leading-relaxed">
+              Word slogi in timsko delo, PowerPoint in Slide Master, OneNote, To Do, Planner, Forms in Loop.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-mzBlue">
+            <span>7 delavnic</span>
+            <span class="group-hover:translate-x-1 transition-transform">Prikaži &rarr;</span>
+          </div>
+        </button>
+
+        <!-- Sklop 4 -->
+        <button
+          onclick="filterByModuleAndScroll(4)"
+          class="text-left group bg-mzBg hover:bg-mzBlue-light border border-slate-200 hover:border-mzBlue/40 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-mzBlue text-white">Sklop 4</span>
+              <span class="text-xs font-semibold text-mzMuted">MDA-19 do MDA-24</span>
+            </div>
+            <h3 class="text-lg font-bold text-mzText group-hover:text-mzBlue mb-2">
+              Povezani delovni tokovi, avtomatizacija in prihodnost z AI
+            </h3>
+            <p class="text-xs text-mzMuted leading-relaxed">
+              Povezan M365, Power Automate, Power BI, Microsoft 365 Copilot, skladnost (GDPR) in digitalna ergonomija.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-mzBlue">
+            <span>6 delavnic</span>
+            <span class="group-hover:translate-x-1 transition-transform">Prikaži &rarr;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUIZ & PERSONALIZED LEARNING PATH ==================== -->
+  <section id="preverjanje" class="py-16 bg-mzBg border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Print-only Header -->
+      <div id="printHeader" class="hidden items-center justify-between border-b-2 border-mzBlue pb-4 mb-6">
+        <div class="flex items-center gap-4">
+          <img src="MZ logo.png" alt="MojeZnanje.si" class="h-12 w-auto" onerror="this.style.display='none';" />
+          <div>
+            <h1 class="text-xl font-extrabold text-mzBlue">Osebna učna pot – Microsoft Desktop Akademija</h1>
+            <p class="text-xs text-mzMuted">Housing Co. d.o.o. | www.housing.si | www.MojeZnanje.si</p>
+          </div>
+        </div>
+        <div class="text-right text-xs text-mzMuted">
+          <div id="printDate"></div>
+          <div id="printProfileLabel" class="font-semibold text-mzBlue"></div>
+        </div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-10 no-print">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-mzOrange bg-mzOrange-light px-3 py-1 rounded-full mb-3">
+          Interaktivni čarovnik
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-mzBlue mb-3">
+          Hitro preverjanje znanja &amp; osebna učna pot
+        </h2>
+        <p class="text-mzMuted text-sm sm:text-base">
+          V 2 minutah odgovorite na 12 konkretnih poslovnih vprašanj in pridobite priporočeno učno pot iz 24 delavnic, prilagojeno vašemu predznanju in delovnemu profilu.
+        </p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-center gap-2 sm:gap-4 mb-8 no-print">
+        <div id="stepInd1" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-mzBlue text-white">
+          <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">1</span>
+          Profil
+        </div>
+        <div class="w-6 h-0.5 bg-slate-300"></div>
+        <div id="stepInd2" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-mzMuted border border-slate-200">
+          <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center">2</span>
+          12 vprašanj
+        </div>
+        <div class="w-6 h-0.5 bg-slate-300"></div>
+        <div id="stepInd3" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-mzMuted border border-slate-200">
+          <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center">3</span>
+          Osebna učna pot
+        </div>
+      </div>
+
+      <!-- STEP 1: Profile Selection -->
+      <div id="quizStep1" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 no-print">
+        <h3 class="text-xl font-bold text-mzText mb-2">Korak 1: Izberite svoj delovni profil in želeni obseg</h3>
+        <p class="text-sm text-mzMuted mb-6">
+          Profil in časovni cilj pomagata prilagoditi priporočeno učno pot vašemu delovnemu področju in razpoložljivemu času.
+        </p>
+
+        <div id="profileOptions" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Scope / Time Goal Selector -->
+        <div class="mb-8 pt-5 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-mzBlue mb-3">Želeni obseg učne poti</div>
+          <div id="scopeOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+          <div class="text-xs text-mzMuted flex items-center gap-2">
+            <svg class="w-4 h-4 text-mzOrange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Predviden čas reševanja: ~2 minuti (12 vprašanj)
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              onclick="skipToManualPath()"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold text-mzBlue bg-mzBlue-light hover:bg-blue-100 transition-colors cursor-pointer"
+            >
+              Sestavi učno pot ročno
+            </button>
+            <button
+              onclick="startQuiz()"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-mzOrange hover:bg-mzOrange-hover shadow-sm transition-all cursor-pointer"
+            >
+              Začni preverjanje znanja
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 12 Questions -->
+      <div id="quizStep2" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 no-print">
+        <div class="flex items-center justify-between gap-4 mb-3">
+          <span id="quizModuleBadge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-mzBlue-light text-mzBlue">
+            Sklop 1
+          </span>
+          <span id="quizProgressText" class="text-xs font-bold text-mzMuted">
+            Vprašanje 1 od 12
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+          <div id="quizProgressBar" class="h-full bg-mzOrange transition-all duration-300" style="width: 8.33%;"></div>
+        </div>
+
+        <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-mzText leading-snug mb-2">
+          <!-- Question -->
+        </h3>
+        <p id="quizRelatedCodes" class="text-xs font-medium text-mzMuted mb-6">
+          <!-- Related MDA codes -->
+        </p>
+
+        <div id="quizAnswersList" class="space-y-3 mb-8">
+          <!-- Answer buttons -->
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button
+            id="quizPrevBtn"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-mzMuted hover:text-mzBlue hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            &larr; Nazaj
+          </button>
+          <button
+            id="quizNextBtn"
+            onclick="nextQuestion()"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-mzBlue hover:bg-mzBlue-dark transition-colors cursor-pointer"
+          >
+            Naprej &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Results & Personalized Learning Path -->
+      <div id="quizStep3" class="hidden space-y-6">
+        <!-- Results Dashboard Card -->
+        <div id="quizResultsSummary" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 print-card">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-mzOrange bg-mzOrange-light px-3 py-1 rounded-full mb-2">
+                Rezultat preverjanja znanja
+              </span>
+              <h3 class="text-2xl font-extrabold text-mzBlue">
+                Vaš profil znanja: <span id="resultProfileName" class="text-mzText"></span>
+              </h3>
+              <p id="resultSummaryText" class="text-sm text-mzMuted mt-1"></p>
+            </div>
+            <div class="flex items-center gap-4 bg-mzBlue-light rounded-2xl px-6 py-4 shrink-0">
+              <div class="text-center">
+                <div id="overallScorePct" class="text-3xl font-extrabold text-mzBlue">0%</div>
+                <div class="text-xs font-semibold text-mzMuted">Skupni rezultat</div>
+              </div>
+              <div class="h-10 w-px bg-blue-200"></div>
+              <div class="text-center">
+                <div id="overallScoreFraction" class="text-xl font-bold text-mzText">0/12</div>
+                <div class="text-xs text-mzMuted">Pravilnih</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Module Bars -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" id="moduleScoreBars">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Learning Path Summary & Actions -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 print-card">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-mzBlue">
+                Vaša personalizirana učna pot
+              </h3>
+              <p class="text-sm text-mzMuted mt-1">
+                Kronološko urejena od osnov k naprednim vsebinam. Delavnice lahko poljubno dodajate ali odstranjujete.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-2.5 no-print">
+              <button
+                onclick="selectAllWorkshops()"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold text-mzBlue bg-mzBlue-light hover:bg-blue-100 transition-colors cursor-pointer"
+              >
+                Izberi celotno akademijo (24)
+              </button>
+              <button
+                onclick="restartQuiz()"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold text-mzMuted bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+              >
+                Ponovi test
+              </button>
+            </div>
+          </div>
+
+          <!-- Scope Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+            <div class="bg-mzBg rounded-2xl p-4 border border-slate-100">
+              <div class="text-xs font-semibold text-mzMuted uppercase tracking-wide">Izbrane delavnice</div>
+              <div id="pathCountMetric" class="text-2xl font-extrabold text-mzBlue mt-1">0 delavnic</div>
+            </div>
+            <div class="bg-mzBg rounded-2xl p-4 border border-slate-100">
+              <div class="text-xs font-semibold text-mzMuted uppercase tracking-wide">Skupno trajanje</div>
+              <div id="pathDurationMetric" class="text-2xl font-extrabold text-mzText mt-1">0 ur 0 min</div>
+              <div id="pathDurationSub" class="text-xs text-mzMuted mt-0.5">0 × 45 min</div>
+            </div>
+            <div class="bg-mzBg rounded-2xl p-4 border border-slate-100">
+              <div class="text-xs font-semibold text-mzMuted uppercase tracking-wide">Predviden ritem</div>
+              <div id="pathPaceMetric" class="text-2xl font-extrabold text-mzOrange mt-1">0 tednov</div>
+              <div class="text-xs text-mzMuted mt-0.5">Ob ritmu 1 delavnica / teden</div>
+            </div>
+          </div>
+
+          <!-- Learning Path List -->
+          <div id="learningPathList" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="learningPathEmpty" class="hidden text-center py-10 bg-mzBg rounded-2xl border border-dashed border-slate-300">
+            <p class="text-sm font-semibold text-mzText mb-2">V vaši učni poti trenutno ni izbranih delavnic.</p>
+            <p class="text-xs text-mzMuted mb-4">Dodajte delavnice iz spodnjega kataloga ali izberite celotno akademijo.</p>
+            <a href="#katalog" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-mzBlue px-4 py-2 rounded-xl hover:bg-mzBlue-dark">
+              Odpri katalog 24 delavnic
+            </a>
+          </div>
+
+          <!-- Bottom Export & Inquiry CTAs -->
+          <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 no-print">
+            <button
+              onclick="printLearningPath()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-mzBlue bg-white border-2 border-mzBlue hover:bg-mzBlue-light transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Natisni / Shrani učno pot (PDF)
+            </button>
+
+            <button
+              onclick="sendPathToInquiry()"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-mzOrange hover:bg-mzOrange-hover shadow-sm transition-all cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Pošlji povpraševanje za to učno pot
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG OF ALL 24 WORKSHOPS ==================== -->
+  <section id="katalog" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-mzOrange bg-mzOrange-light px-3 py-1 rounded-full mb-3">
+            Celoten program MDA-01 do MDA-24
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-mzBlue">
+            Podrobni katalog 24 delavnic
+          </h2>
+          <p class="text-mzMuted text-sm sm:text-base mt-1">
+            Raziščite podrobno vsebino posameznih delavnic in jih dodajte v svojo učno pot.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="catalogSearch"
+            type="text"
+            oninput="renderCatalog()"
+            placeholder="Išči po šifri, orodju ali temi (npr. Excel, Copilot)..."
+            class="w-full pl-11 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-8" id="catalogTabs">
+        <button onclick="setCatalogFilter(0)" data-mod="0" class="catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer bg-mzBlue text-white">
+          Vse delavnice (24)
+        </button>
+        <button onclick="setCatalogFilter(1)" data-mod="1" class="catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-mzBg text-mzMuted hover:bg-mzBlue-light hover:text-mzBlue">
+          Sklop 1: Digitalno delovno mesto (5)
+        </button>
+        <button onclick="setCatalogFilter(2)" data-mod="2" class="catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-mzBg text-mzMuted hover:bg-mzBlue-light hover:text-mzBlue">
+          Sklop 2: Excel in podatki (6)
+        </button>
+        <button onclick="setCatalogFilter(3)" data-mod="3" class="catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-mzBg text-mzMuted hover:bg-mzBlue-light hover:text-mzBlue">
+          Sklop 3: Dokumenti in organizacija (7)
+        </button>
+        <button onclick="setCatalogFilter(4)" data-mod="4" class="catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-mzBg text-mzMuted hover:bg-mzBlue-light hover:text-mzBlue">
+          Sklop 4: Avtomatizacija in AI (6)
+        </button>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- No search results -->
+      <div id="catalogEmpty" class="hidden text-center py-12 bg-mzBg rounded-2xl border border-slate-200">
+        <p class="text-sm font-semibold text-mzText">Za iskani pojem ni bilo najdenih delavnic.</p>
+        <button onclick="resetCatalogSearch()" class="mt-3 text-xs font-bold text-mzBlue hover:underline cursor-pointer">
+          Ponastavi iskanje in filtre
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & INQUIRY SECTION ==================== -->
+  <section id="kontakt" class="py-16 bg-mzBg border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-mzOrange bg-mzOrange-light px-3 py-1 rounded-full mb-3">
+              Povpraševanje za podjetja &amp; HR
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-mzBlue mb-3">
+              Naročite izvedbo Microsoft Desktop Akademije
+            </h2>
+            <p class="text-sm text-mzMuted leading-relaxed">
+              Program izvajamo za zaključene skupine v podjetjih ali kot odprte spletne delavnice z dostopom do posnetkov in gradiv v videoteki MojeZnanje.si. Pošljite nam svojo izbrano učno pot za pripravo prilagojene ponudbe.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-mzBlue">Podatki izvajalca</h3>
+            <div class="space-y-3 text-sm text-mzText">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-mzOrange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <div>
+                  <div class="font-bold">Housing Co. d.o.o.</div>
+                  <div class="text-mzMuted">Verovškova 55a, 1000 Ljubljana</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-mzOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a href="mailto:sales@housing.si" class="font-semibold text-mzBlue hover:underline">sales@housing.si</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-mzOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+                <div class="flex gap-3">
+                  <a href="https://www.housing.si" target="_blank" rel="noopener" class="text-mzBlue hover:underline font-medium">www.housing.si</a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://www.mojeznanje.si" target="_blank" rel="noopener" class="text-mzBlue hover:underline font-medium">www.MojeZnanje.si</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Inquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h3 class="text-lg font-bold text-mzText">Pošljite povpraševanje</h3>
+            <button
+              type="button"
+              onclick="populateInquiryFromPath()"
+              class="text-xs font-bold text-mzBlue bg-mzBlue-light hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            >
+              + Prenesi izbrano učno pot (<span id="formPathCount">0</span>)
+            </button>
+          </div>
+
+          <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqName" class="block text-xs font-semibold text-mzMuted mb-1.5">Ime in priimek *</label>
+                <input id="inqName" type="text" required placeholder="Janez Novak" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none" />
+              </div>
+              <div>
+                <label for="inqCompany" class="block text-xs font-semibold text-mzMuted mb-1.5">Podjetje / Organizacija *</label>
+                <input id="inqCompany" type="text" required placeholder="Podjetje d.o.o." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqEmail" class="block text-xs font-semibold text-mzMuted mb-1.5">Poslovna e-pošta *</label>
+                <input id="inqEmail" type="email" required placeholder="ime.priimek@podjetje.si" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none" />
+              </div>
+              <div>
+                <label for="inqParticipants" class="block text-xs font-semibold text-mzMuted mb-1.5">Okvirno število udeležencev</label>
+                <input id="inqParticipants" type="text" placeholder="npr. 15–30 zaposlenih" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="inqMessage" class="block text-xs font-semibold text-mzMuted mb-1.5">Izbrana učna pot in sporočilo *</label>
+              <textarea
+                id="inqMessage"
+                rows="6"
+                required
+                placeholder="Vpišite želene delavnice (npr. MDA-01, MDA-06, MDA-09) ali kliknite gumb za samodejni prenos vaše učne poti..."
+                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-mzBlue focus:ring-2 focus:ring-mzBlue/20 outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button
+                type="button"
+                onclick="copyInquiryText()"
+                class="text-xs font-semibold text-mzMuted hover:text-mzBlue underline cursor-pointer"
+              >
+                Kopiraj besedilo povpraševanja
+              </button>
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-mzOrange hover:bg-mzOrange-hover shadow-sm transition-all cursor-pointer"
+              >
+                Odpri v e-pošti (sales@housing.si)
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="bg-white p-1 rounded-lg">
+            <img
+              src="MZ logo.png"
+              alt="MojeZnanje.si"
+              class="h-11 w-auto object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+            />
+            <span class="hidden text-lg font-extrabold text-mzBlue">MojeZnanje<span class="text-mzOrange">.si</span></span>
+          </div>
+          <div class="text-xs text-mzMuted border-l border-slate-200 pl-4">
+            <div class="font-bold text-mzText">Microsoft Desktop Akademija za poslovne uporabnike</div>
+            <div>Izvajalec: Housing Co. d.o.o., Verovškova 55a, 1000 Ljubljana</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-mzMuted">
+          <a href="mailto:sales@housing.si" class="hover:text-mzBlue">sales@housing.si</a>
+          <span>•</span>
+          <a href="https://www.housing.si" target="_blank" rel="noopener" class="hover:text-mzBlue">www.housing.si</a>
+          <span>•</span>
+          <a href="https://www.mojeznanje.si" target="_blank" rel="noopener" class="hover:text-mzBlue">www.MojeZnanje.si</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WORKSHOP DETAIL MODAL ==================== -->
+  <div id="workshopModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 relative">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-start justify-between gap-4 z-10">
+        <div class="flex items-center gap-3.5">
+          <div id="modalIconWrap" class="w-14 h-14 rounded-2xl border border-slate-200/80 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+            <!-- SVG rendered via JS -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="modalCode" class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-mzBlue text-white">MDA-01</span>
+              <span id="modalModule" class="text-xs font-semibold text-mzOrange">Sklop 1</span>
+            </div>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-mzText"></h3>
+          </div>
+        </div>
+        <button
+          onclick="closeModal()"
+          class="p-2 rounded-xl text-slate-400 hover:text-mzText hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Zapri"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6 text-sm text-mzText">
+        <!-- Modal Visual Banner -->
+        <div id="modalVisualBanner" class="rounded-2xl border border-slate-200/80 p-4 flex items-center justify-center card-visual-grid overflow-hidden">
+          <!-- Large SVG illustration rendered via JS -->
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mzBlue mb-1.5">Opis delavnice</h4>
+          <p id="modalDesc" class="text-mzMuted leading-relaxed"></p>
+        </div>
+
+        <div class="bg-mzBlue-light/70 rounded-2xl p-4 border border-blue-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mzBlue mb-2">Cilji in pridobljene veščine</h4>
+          <ul id="modalGoals" class="space-y-1.5 text-mzText list-disc list-inside"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-mzBg rounded-2xl p-4 border border-slate-200/70">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mzMuted mb-1">Ciljna skupina</h4>
+            <p id="modalAudience" class="text-xs sm:text-sm text-mzText"></p>
+          </div>
+          <div class="bg-mzBg rounded-2xl p-4 border border-slate-200/70">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mzMuted mb-1">Priporočeno predznanje</h4>
+            <p id="modalPrereq" class="text-xs sm:text-sm text-mzText"></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mzBlue mb-2">Podrobna vsebina</h4>
+          <ul id="modalContent" class="space-y-2 text-mzMuted list-disc list-inside"></ul>
+        </div>
+
+        <div class="bg-mzOrange-light rounded-2xl p-4 border border-orange-200/80">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mzOrange-hover mb-1">Praktična vaja (Lab)</h4>
+          <p id="modalLab" class="text-sm text-mzText leading-relaxed"></p>
+        </div>
+
+        <!-- Uniform parameters reminder -->
+        <div class="text-xs text-mzMuted bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-wrap gap-x-6 gap-y-1.5">
+          <span><strong>Trajanje:</strong> 45 min (30 min prikaz + 15 min vaja)</span>
+          <span><strong>Izvedba:</strong> Splet v živo + posnetek MojeZnanje.si</span>
+          <span><strong>Potrdilo:</strong> Kratek test (3 vprašanja) + e-potrdilo za HR</span>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="sticky bottom-0 bg-white border-t border-slate-200 px-6 py-4 flex items-center justify-between gap-3">
+        <button
+          onclick="closeModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold text-mzMuted hover:bg-slate-100 transition-colors cursor-pointer"
+        >
+          Zapri
+        </button>
+        <button
+          id="modalTogglePathBtn"
+          onclick=""
+          class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
+        >
+          + Dodaj v učno pot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA: 4 MODULES & ALL 24 WORKSHOPS (MDA-01 TO MDA-24)
+    // =========================================================================
+    const MODULES = {
+      1: {
+        name: 'Sklop 1: Digitalno delovno mesto, varnost in komunikacija',
+        short: 'Sklop 1: Digitalno delovno mesto'
+      },
+      2: {
+        name: 'Sklop 2: Excel in delo s podatki – od osnov do poročanja',
+        short: 'Sklop 2: Excel in podatki'
+      },
+      3: {
+        name: 'Sklop 3: Profesionalni dokumenti, predstavitve in osebna organizacija',
+        short: 'Sklop 3: Dokumenti in organizacija'
+      },
+      4: {
+        name: 'Sklop 4: Povezani delovni tokovi, avtomatizacija in prihodnost z AI',
+        short: 'Sklop 4: Avtomatizacija in AI'
+      }
+    };
+
+    const WORKSHOPS = [
+      {
+        order: 1,
+        code: 'MDA-01',
+        module: 1,
+        title: 'Windows 11 za hitrejše vsakodnevno delo',
+        desc: 'Praktično usmerjena delavnica za optimizacijo vsakodnevnega dela v operacijskem sistemu Windows 11. Udeleženci spoznajo napredno upravljanje oken, sistemske bližnjice in orodja za hitro iskanje ter delo z več zasloni, ki skrajšajo ponavljajoče se klike skozi delovni dan.',
+        goals: [
+          'Učinkovita organizacija več odprtih aplikacij z orodjem Snap Layouts in virtualnimi namizji.',
+          'Uporaba zgodovine odložišča (Clipboard History) in ključnih bližnjic na tipkovnici za hitrejšo navigacijo.',
+          'Prilagoditev opravilne vrstice, hitrih nastavitev in sistemskega iskanja za takojšen dostop do datotek.'
+        ],
+        audience: 'Vsi poslovni in pisarniški uporabniki osebnih računalnikov z operacijskim sistemom Windows 11.',
+        prereq: 'Osnovna uporaba osebnega računalnika.',
+        prereqCodes: [],
+        content: [
+          'Urejanje delovne površine: Postavitve Snap Layouts, razporejanje oken na enem ali več monitorjih, virtualna namizja za ločevanje projektov in sestankov.',
+          'Hitrost brez miške: 15 najkoristnejših bližnjic (Win+V, Win+Shift+S, Win+D, Win+Tab, Alt+Tab), zgodovina odložišča in lepljenje neformatiranega besedila.',
+          'Raziskovalec (File Explorer) in iskanje: Delo z zavihki v Raziskovalcu, pripenjanje ključnih map v Hiter dostop in napredno filtriranje iskanja.'
+        ],
+        lab: 'Nastavitev dveh virtualnih namizij (»Sestanki« in »Analitika«), pripenjanje pogostih besedil v zgodovino odložišča in zajem zaslona z orodjem Snipping Tool.'
+      },
+      {
+        order: 2,
+        code: 'MDA-02',
+        module: 1,
+        title: 'Kibernetska higiena za poslovne uporabnike',
+        desc: 'Delavnica naslavlja človeški dejavnik kot najpogostejšo vstopno točko za kibernetske napade. Udeleženci na realnih poslovnih primerih prepoznajo sodobne metode socialnega inženiringa, zlonamerne e-pošte in tveganja pri delu od doma ali na poti.',
+        goals: [
+          'Zanesljivo prepoznavanje lažnega predstavljanja (phishing), ponarejenih domen in AI-generiranih prevar.',
+          'Pravilna uporaba upravljalnikov gesel in večfaktorske avtentikacije (MFA).',
+          'Varno ravnanje s službenimi napravami, javnimi omrežji Wi-Fi in zunanjimi mediji.'
+        ],
+        audience: 'Vsi zaposleni v podjetju ne glede na oddelek ali tehnično predznanje.',
+        prereq: 'Predznanje ni potrebno.',
+        prereqCodes: [],
+        content: [
+          'Anatomija napada: Prepoznavanje sumljivih pošiljateljev, skritih URL-povezav, lažnih računov (CEO fraud) in zlonamernih priponk.',
+          'Identiteta in dostopi: Ustvarjanje močnih geselskih fraz, uporaba Microsoft Authenticatorja in prepoznavanje napadov »MFA fatigue«.',
+          'Varno hibridno delo: Zaklepanje zaslona, varna uporaba VPN, posodobitve sistema in pravila za uporabo javnih omrežij ter USB-ključev.'
+        ],
+        lab: 'Analiza treh vzorčnih poslovnih e-sporočil (prepoznavanje rdečih zastavic), varno preverjanje povezave brez klika in postopek prijave sumljivega sporočila IT-oddelku.'
+      },
+      {
+        order: 3,
+        code: 'MDA-03',
+        module: 1,
+        title: 'Microsoft Outlook: Od kaosa do sistema »Inbox Zero«',
+        desc: 'Delavnica prinaša strukturiran sistem za obvladovanje velikega števila e-sporočil in koledarskih obveznosti. Namesto nenehnega prekinjanja dela udeleženci vzpostavijo samodejno razvrščanje pošte in jasno ločitev med sporočili in delovnimi nalogami.',
+        goals: [
+          'Avtomatizacija razvrščanja prihajajoče pošte s pravili (Rules) in pogojnim oblikovanjem.',
+          'Skrajšanje ponavljajočih se dejanj z uporabo Hitrih korakov (Quick Steps) in predlog odgovorov.',
+          'Učinkovito upravljanje koledarja, časovnega blokiranja in usklajevanja sestankov.'
+        ],
+        audience: 'Poslovni uporabniki, vodje in strokovni sodelavci, ki dnevno prejmejo več kot 20 e-sporočil.',
+        prereq: 'Osnovna uporaba programa Microsoft Outlook.',
+        prereqCodes: [],
+        content: [
+          'Arhitektura nabiralnika: Izklop motečih obvestil, pogled pogovorov (Conversation View), mapa Prednostno/Drugo in sistem 4 map za hitro odločanje.',
+          'Avtomatizacija pošte: Izdelava pravil za kopije (CC), obvestila in novičnike; nastavitev Hitrih korakov za večstopenjske akcije z enim klikom.',
+          'Koledar in opravila: Pretvarjanje e-pošte v nalogo ali termin, uporaba kategorij, zakasnjeno pošiljanje in Pomočnik za načrtovanje (Scheduling Assistant).'
+        ],
+        lab: 'Izdelava treh samodejnih pravil, dveh Hitrih korakov (npr. »Posreduj ekipi in arhiviraj«) ter nastavitev ponavljajočega se bloka za osredotočeno delo v koledarju.'
+      },
+      {
+        order: 4,
+        code: 'MDA-04',
+        module: 1,
+        title: 'Microsoft Teams: Učinkovita komunikacija in sestanki',
+        desc: 'Delavnica uredi pravila interne komunikacije in dvigne profesionalnost spletnih ter hibridnih sestankov v Microsoft Teams. Poudarek je na zmanjševanju šuma v klepetih, strukturiranem delu v kanalih in učinkoviti pripravi ter zaključevanju sestankov.',
+        goals: [
+          'Jasno razlikovanje med uporabo klepeta (Chat), kanalov (Channels) in e-pošte.',
+          'Suvereno vodenje spletnih sestankov z naprednim deljenjem vsebin in beleženjem sklepov.',
+          'Obvladovanje statusov prisotnosti, obvestil in iskanja informacij v preteklih pogovorih.'
+        ],
+        audience: 'Vsi zaposleni, ki sodelujejo v internih timih ali vodijo sestanke s strankami in partnerji.',
+        prereq: 'Osnovna uporaba Microsoft Teams.',
+        prereqCodes: [],
+        content: [
+          'Struktura in bonton komunikacije: Pravilna raba omemb (@oseba, @kanal), zadev v objavah, pripenjanja klepetov in nastavitve obvestil po meri.',
+          'Profesionalna izvedba sestanka: Nastavitve čakalnice in vlog predstavitelja, način deljenja okna ali PowerPoint Live, uporaba dvignjene roke in odzivov.',
+          'Sledljivost po sestanku: Zapiski sestanka, deljenje datotek neposredno v kanalu, uporaba iskalnih filtrov in shranjevanje pomembnih sporočil.'
+        ],
+        lab: 'Nastavitev filtriranih obvestil za ključne kanale, priprava strukturirane objave z zadevo in anketo ter simulacija deljenja predstavitve v načinu PowerPoint Live.'
+      },
+      {
+        order: 5,
+        code: 'MDA-05',
+        module: 1,
+        title: 'OneDrive in SharePoint: Konec kaosa z verzijami datotek',
+        desc: 'Delavnica pojasni praktično razliko med osebnim oblakom (OneDrive) in timskim skladiščem (SharePoint) ter odpravi pošiljanje datotek v priponkah. Udeleženci se naučijo varnega deljenja povezav, sočasnega urejanja in obnavljanja starejših različic dokumentov.',
+        goals: [
+          'Pravilna izbira lokacije za shranjevanje osebnih, oddelčnih in projektnih dokumentov.',
+          'Varno nastavljanje dovoljenj pri deljenju povezav z notranjimi in zunanjimi uporabniki.',
+          'Uporaba zgodovine različic (Version History), sočasnega urejanja in sinhronizacije datotek na zahtevo.'
+        ],
+        audience: 'Vsi poslovni uporabniki, ki delijo in soustvarjajo dokumente z drugimi sodelavci ali zunanjimi partnerji.',
+        prereq: 'Osnovno delo z datotekami in mapami v sistemu Windows.',
+        prereqCodes: [],
+        content: [
+          'Kam sodi katera datoteka: Razlika med OneDrive (osebno delovno območje) in SharePoint / Teams (timska lastnina), povezovanje SharePoint knjižnic v Raziskovalca.',
+          'Varno deljenje brez priponk: Vrste povezav za deljenje, nastavitev pravic »Samo za ogled« ali »Urejanje«, določanje roka veljavnosti povezave in preklic dostopa.',
+          'Sočasno delo in obnova: Istočasno urejanje v Wordu/Excelu, uporaba komentarjev z @omembo, pregled in obnova predhodnih verzij ter Koš (Recycle Bin).'
+        ],
+        lab: 'Deljenje delovnega dokumenta s časovno omejeno povezavo za zunanji ogled, simulacija sočasnega urejanja in povrnitev predhodne različice datoteke iz zgodovine.'
+      },
+      {
+        order: 6,
+        code: 'MDA-06',
+        module: 2,
+        title: 'Excel temelji in pametno urejanje tabel',
+        desc: 'Delavnica postavi zdrave temelje za delo s podatki v Excelu in odpravi najpogostejše napake pri ročnem oblikovanju tabel. Udeleženci spoznajo moč strukturiranih Excelovih tabel, čiščenja neurejenih izvozov in pravil za preprečevanje napak pri vnosu.',
+        goals: [
+          'Pretvorba navadnih obsegov v pametne tabele (Excel Tables) s samodejnim širjenjem formul in oblikovanja.',
+          'Hitro čiščenje uvoženih podatkov (odstranjevanje dvojnikov, razdelitev besedila, Flash Fill).',
+          'Nastavitev spustnih seznamov in pravil preverjanja veljavnosti podatkov (Data Validation).'
+        ],
+        audience: 'Uporabniki Excela v administraciji, prodaji, nabavi, HR in financah.',
+        prereq: 'Osnovno poznavanje vmesnika Microsoft Excel (vnos podatkov, osnovno seštevanje).',
+        prereqCodes: [],
+        content: [
+          'Hitro urejanje in navigacija: Bližnjice za označevanje velikih obsegov, zamrzovanje podoken, pametno zapolnjevanje (Flash Fill) in iskanje/zamenjava.',
+          'Pametne tabele (Ctrl+T): Prednosti strukturiranih tabel, vrstica vsot, filtriranje, razvrščanje in samodejna posodobitev sklicev.',
+          'Čistoča in nadzor vnosa: Odstranjevanje dvojnikov, orodje Besedilo v stolpce (Text to Columns) in ustvarjanje spustnih menijev z Data Validation.'
+        ],
+        lab: 'Čiščenje neurejenega seznama strank, pretvorba v Excelovo tabelo in dodajanje spustnega seznama za status obdelave.'
+      },
+      {
+        order: 7,
+        code: 'MDA-07',
+        module: 2,
+        title: 'Ključne poslovne formule v praksi',
+        desc: 'Delavnica se osredotoča na nabor formul, ki pokrijejo večino vsakodnevnih poslovnih izračunov v podjetjih. Udeleženci se naučijo razumeti absolutno in relativno sklicevanje ter sestavljati pogojne, besedilne in datumske izračune brez ročnega popravljanja.',
+        goals: [
+          'Zanesljiva uporaba absolutnih in mešanih sklicev ($) pri kopiranju formul.',
+          'Izdelava večpogojnih seštevkov in štetij s funkcijami SUMIFS, COUNTIFS in AVERAGEIFS.',
+          'Uporaba logičnih (IF, AND, OR), besedilnih in datumskih funkcij za poslovno analitiko.'
+        ],
+        audience: 'Poslovni uporabniki, kontrolerji, prodajni referenti in projektni vodje.',
+        prereq: 'Osnove Excela in razumevanje osnovnih formul (priporočena MDA-06).',
+        prereqCodes: ['MDA-06'],
+        content: [
+          'Temelji zanesljivih formul: Relativni, absolutni in mešani sklici ter poimenovani obsegi za boljšo berljivost.',
+          'Odločanje in pogojno povzemanje: Funkcija IF v kombinaciji z AND / OR, pogojno seštevanje in štetje po več kriterijih (SUMIFS, COUNTIFS).',
+          'Delo z besedilom in datumi: Združevanje in ločevanje besedila (TEXTJOIN, LEFT, RIGHT, TRIM), izračun delovnih dni (NETWORKDAYS) in rokov zapadlosti (EDATE, EOMONTH).'
+        ],
+        lab: 'Izdelava prodajnega pregleda z izračunom provizije glede na dosežen prag, štetjem zapadlih računov in povzemanjem prometa po regijah in mesecih.'
+      },
+      {
+        order: 8,
+        code: 'MDA-08',
+        module: 2,
+        title: 'Povezovanje podatkov brez napak (XLOOKUP in VLOOKUP)',
+        desc: 'Združevanje podatkov iz različnih izvozov (ERP, CRM, HR) je ena najpogostejših nalog v pisarni. Delavnica pokaže sodoben način povezovanja tabel z XLOOKUP, razloži še vedno razširjeni VLOOKUP ter nauči elegantnega obvladovanja napak.',
+        goals: [
+          'Hitro in zanesljivo povezovanje dveh ali več tabel s funkcijo XLOOKUP.',
+          'Razumevanje omejitev in vzdrževanje obstoječih datotek s funkcijo VLOOKUP.',
+          'Preprečevanje in odpravljanje značilnih napak (#N/A, #VALUE!, #REF!) s funkcijo IFERROR.'
+        ],
+        audience: 'Uporabniki Excela, ki pripravljajo poročila iz več tabel ali sistemov.',
+        prereq: 'Poznavanje osnovnih formul in absolutnega sklicevanja (priporočena MDA-07).',
+        prereqCodes: ['MDA-07'],
+        content: [
+          'Sodobno iskanje z XLOOKUP: Iskanje v levo in desno, vračanje več stolpcev hkrati, privzeta vrednost ob nenajdenem zadetku in iskanje po razredih (približno ujemanje).',
+          'Klasični VLOOKUP v praksi: Kdaj ga še srečamo, pravilo prvega stolpca, točno ujemanje (FALSE) in najpogostejše pasti pri vstavljanju stolpcev.',
+          'Diagnostika in čisti izpisi: Reševanje tipičnih vzrokov za #N/A (presledki, število shranjeno kot besedilo) ter uporaba IFERROR.'
+        ],
+        lab: 'Povezovanje seznama izdanih računov s šifrantom artiklov in cenikom ter samodejni izpis obvestila »Manjka v ceniku« za neznane šifre.'
+      },
+      {
+        order: 9,
+        code: 'MDA-09',
+        module: 2,
+        title: 'Vrtilne tabele (Pivot Tables): Poročila v 5 minutah',
+        desc: 'Vrtilne tabele so najmočnejše orodje v Excelu za hitro povzemanje tisočih vrstic podatkov brez pisanja ene same formule. Delavnica pokaže, kako iz surove baze v nekaj minutah izdelati dinamično poslovno poročilo, ki ga je mogoče interaktivno filtrirati.',
+        goals: [
+          'Priprava izvorne baze in ustvarjanje preglednih vrtilnih tabel z več dimenzijami.',
+          'Združevanje podatkov po letih, četrtletjih, mesecih ali vrednostnih razredih ter prikaz deležev v odstotkih.',
+          'Dodajanje interaktivnih razčlenjevalnikov (Slicers) in časovnic (Timelines) za vodstvene preglede.'
+        ],
+        audience: 'Vodje, analitiki, prodajniki, kadrovniki in vsi, ki pripravljajo periodična poročila.',
+        prereq: 'Osnovno delo s tabelami v Excelu (priporočena MDA-06).',
+        prereqCodes: ['MDA-06'],
+        content: [
+          'Pravila izvorne tabele in izdelava: Struktura podatkov za vrtilno tabelo, postavljanje polj v vrstice, stolpce, vrednosti in filtre.',
+          'Analitični prikazi: Spreminjanje vrste izračuna (vsota, povprečje, štetje), prikaz vrednosti kot % celotnega zneska ali primerjava z obdobjem, združevanje datumov.',
+          'Interaktivnost in izračunana polja: Dodajanje izračunanega polja (npr. razlika v ceni ali marža), oblikovanje vrtilne tabele ter vstavitev razčlenjevalnikov in časovnic.'
+        ],
+        lab: 'Izdelava dinamičnega letnega poročila prodaje po prodajnih kanalih in četrtletjih z interaktivnimi gumbi za filtriranje po regijah.'
+      },
+      {
+        order: 10,
+        code: 'MDA-10',
+        module: 2,
+        title: 'Vizualizacija podatkov in poslovni grafikoni',
+        desc: 'Številke prepričajo šele, ko je njihovo sporočilo jasno na prvi pogled. Delavnica udeležence nauči izbrati pravi tip grafikona za določen poslovni namen, poudariti odstopanja s pogojnim oblikovanjem in sestaviti enostavno enostransko nadzorno ploščo (Dashboard).',
+        goals: [
+          'Izbira ustreznega grafikona (stolpčni, črtni, kombinirani, slapovni) in odstranjevanje vizualnega šuma.',
+          'Uporaba pogojnega oblikovanja (toplotni zemljevidi, podatkovne vrstice, ikone odstopanj) za takojšnje opozarjanje na trende.',
+          'Povezava več vrtilnih grafikonov in razčlenjevalnikov v pregledno nadzorno ploščo.'
+        ],
+        audience: 'Poslovni uporabniki, ki pripravljajo poročila za vodstvo, stranke ali projektne ekipe.',
+        prereq: 'Osnovno poznavanje vrtilnih tabel (priporočena MDA-09).',
+        prereqCodes: ['MDA-09'],
+        content: [
+          'Vizualno poudarjanje v celicah: Pogojno oblikovanje po vrednostih, pravila »Prvih 10%«, podatkovne vrstice in mini grafikoni (Sparklines).',
+          'Pravila dobrega poslovnega grafikona: Izbira prave oblike grafa, kombinirani grafikon s sekundarno osjo (npr. promet in marža v %), neposredno označevanje vrednosti in barvna disciplina.',
+          'Izdelava enostavne nadzorne plošče: Povezava razčlenjevalnika z več vrtilnimi grafikoni hkrati in priprava čistega tiskalnega/PDF pogleda.'
+        ],
+        lab: 'Oblikovanje enostranske nadzorne plošče KPI-jev s tremi povezanimi grafikoni in barvnim opozarjanjem na podpovprečne rezultate.'
+      },
+      {
+        order: 11,
+        code: 'MDA-11',
+        module: 2,
+        title: 'Uvod v Power Query za poslovne uporabnike',
+        desc: 'Če vsak teden ali mesec znova čistite enake izvoze iz računovodskega ali CRM sistema, je Power Query najhitrejša pot do avtomatizacije brez programiranja. Delavnica pokaže, kako enkrat posneti korake čiščenja in združevanja ter jih v prihodnje zagnati z enim klikom na »Osveži«.',
+        goals: [
+          'Uvoz in povezovanje zunanjih datotek (CSV, Excel, celotna mapa datotek) neposredno v Power Query.',
+          'Izvajanje ponovljivih transformacij podatkov (čiščenje praznih vrstic, delitev stolpcev, pretvorba matrike v bazo – Unpivot).',
+          'Samodejno združevanje mesečnih datotek iz ene mape in osveževanje poročila z enim klikom.'
+        ],
+        audience: 'Kontrolerji, finančniki, analitiki, nabavniki in naprednejši uporabniki Excela.',
+        prereq: 'Dobro poznavanje Excelovih tabel in vrtilnih tabel (priporočeni MDA-06 in MDA-09).',
+        prereqCodes: ['MDA-06', 'MDA-09'],
+        content: [
+          'Kaj je Power Query in zakaj prihrani ure: Logika korakov (Applied Steps), povezava na izvorne datoteke brez spreminjanja originala.',
+          'Najpogostejše transformacije: Nastavljanje podatkovnih tipov, odstranjevanje nepotrebnih stolpcev in praznih vrstic, razdeljevanje stolpcev, razvrščanje in Unpivot.',
+          'Združevanje podatkov: Pripenjanje več mesečnih poročil iz ene mape (Append / From Folder) in povezovanje tabel (Merge) kot zanesljivejša alternativa iskalnim formulam.'
+        ],
+        lab: 'Avtomatizacija uvoza treh mesečnih CSV izvozov iz skupne mape, čiščenje formata datumov in nalaganje neposredno v pripravljeno vrtilno tabelo.'
+      },
+      {
+        order: 12,
+        code: 'MDA-12',
+        module: 3,
+        title: 'Microsoft Word: Profesionalno oblikovanje daljših dokumentov',
+        desc: 'Delavnica odpravlja ročno oblikovanje besedil, ki pri daljših ponudbah, poročilih in pravilnikih povzroča razpadanje postavitve. Udeleženci spoznajo sistematično delo s slogi, odseki in samodejnimi kazali, ki zagotavljajo enoten korporativni videz dokumentov.',
+        goals: [
+          'Dosledno oblikovanje naslovov in odstavkov z uporabo slogov (Styles) ter navigacijskega podokna.',
+          'Vstavljanje samodejnega kazala vsebine, oštevilčevanja slik/tabel in prilagodljivih glav ter nog.',
+          'Pravilno delo s prelomi strani in odsekov (npr. ležeča stran sredi pokončnega dokumenta).'
+        ],
+        audience: 'Vsi zaposleni, ki pripravljajo poslovne ponudbe, razpisno dokumentacijo, pravilnike ali poročila.',
+        prereq: 'Osnovna uporaba programa Microsoft Word.',
+        prereqCodes: [],
+        content: [
+          'Slogi in struktura: Prilagajanje naslovnih slogov (Naslov 1, 2, 3) barvam podjetja, večnivojsko oštevilčevanje in hitro prestavljanje poglavij v podoknu za krmarjenje.',
+          'Prelomi in postavitev strani: Razlika med prelomom strani in prelomom odseka, različna prva stran brez številke ter kombiniranje pokončnih in ležečih strani.',
+          'Avtomatizacija elementov: Samodejno kazalo vsebine, napisi (Captions) in sklicevanje na tabele ter nadzor nad prelomi tabel čez več strani.'
+        ],
+        lab: 'Preoblikovanje neurejenega 5-stranskega poročila z naslovnimi slogi, dodajanje naslovnice brez številčenja, ene ležeče strani s tabelo in samodejnega kazala.'
+      },
+      {
+        order: 13,
+        code: 'MDA-13',
+        module: 3,
+        title: 'Word za timsko delo in avtomatizacijo',
+        desc: 'Delavnica se osredotoča na usklajevanje pogodb, ponudb in internih aktov med več sodelavci ter na hitro pripravo personaliziranih dopisov. Udeleženci se naučijo brezhibnega vodenja revizij in povezave Worda z Excelovo bazo podatkov.',
+        goals: [
+          'Nadzorovano usklajevanje besedil s Sledenjem spremembam (Track Changes), komentarji in primerjavo različic.',
+          'Ustvarjanje ponovno uporabnih predlog dokumentov (.dotx) in hitrih gradnikov besedil (Quick Parts).',
+          'Izdelava personaliziranih dopisov, vabil ali potrdil z orodjem Spajanje dokumentov (Mail Merge).'
+        ],
+        audience: 'Pravne, kadrovske, prodajne in administrativne službe ter projektni vodje.',
+        prereq: 'Osnovno oblikovanje dokumentov v Wordu (priporočena MDA-12).',
+        prereqCodes: ['MDA-12'],
+        content: [
+          'Usklajevanje in revizije: Vklop in zaklepanje Sledenja spremembam, sprejemanje ali zavračanje popravkov, reševanje komentarjev in orodje Primerjaj (Compare).',
+          'Standardizacija in hitri vnos: Shranjevanje uradne predloge dokumenta, uporaba Hitrih gradnikov za ponavljajoče se klavzule in zaščita delov obrazca.',
+          'Spajanje dokumentov (Mail Merge): Povezava Wordovega dopisa z Excelovo tabelo, pravilno oblikovanje datumov/številk in izvoz v posamezne dokumente ali e-pošto.'
+        ],
+        lab: 'Primerjava dveh različic pogodbe z izpisom razlik ter izvedba spajanja dokumentov za pripravo personaliziranih vabil iz vzorčne Excelove tabele.'
+      },
+      {
+        order: 14,
+        code: 'MDA-14',
+        module: 3,
+        title: 'Microsoft PowerPoint: Jasne in prepričljive predstavitve',
+        desc: 'Večina poslovnih predstavitev izgubi pozornost občinstva zaradi prenatrpanih prosojnic z drobnim besedilom. Delavnica prinaša praktična pravila vizualne komunikacije in hitre tehnike v PowerPointu za pretvorbo suhoparnega besedila v jasne, berljive prosojnice.',
+        goals: [
+          'Strukturiranje prosojnice po načelu »eno ključno sporočilo na slajd« in jasne vizualne hierarhije.',
+          'Hitro preoblikovanje alinej v vizualne diagrame (SmartArt), ikone in poravnane mreže.',
+          'Uporaba pametnih vodil, orodja za poravnavo in pametnega obrezovanja slik za čist videz.'
+        ],
+        audience: 'Prodajniki, vodje projektov, strokovnjaki in vsi, ki pripravljajo interne ali zunanje predstavitve.',
+        prereq: 'Osnovna uporaba programa Microsoft PowerPoint.',
+        prereqCodes: [],
+        content: [
+          'Od stene besedila do jasne zgodbe: Akcijski naslovi prosojnic, pravilo praznega prostora (white space), berljiva tipografija in barvni kontrast.',
+          'Vizualna orodja v PowerPointu: Pretvorba besedila v SmartArt, uporaba vgrajenih vektorskih ikon, obrezovanje slik v oblike in odstranjevanje ozadja.',
+          'Natančnost in hitrost oblikovanja: Vodila (Guides), orodja za poravnavo in enakomerno razporeditev (Align & Distribute) ter kapalka (Eyedropper).'
+        ],
+        lab: 'Preobrazba dveh prenatrpanih »klasičnih« besedilnih prosojnic v čisti, vizualno urejeni poslovni prosojnici z jasnim poudarkom na ključnem podatku.'
+      },
+      {
+        order: 15,
+        code: 'MDA-15',
+        module: 3,
+        title: 'PowerPoint za napredne uporabnike',
+        desc: 'Delavnica dvigne tehnično obvladovanje PowerPointa na raven profesionalne korporativne produkcije. Udeleženci spoznajo delo z matrico prosojnic (Slide Master), tekoče prehode Morph, povezovanje živih Excelovih grafikonov in suveren nastop prek spleta.',
+        goals: [
+          'Urejanje matrice prosojnic (Slide Master) za enotno postavitev logotipov, pisav in korporativnih predlog.',
+          'Ustvarjanje profesionalnih vizualnih prehodov (Morph) in interaktivnih kazal (Zoom) brez motečih animacij.',
+          'Učinkovita uporaba pogleda za predstavitelja (Presenter View) in PowerPoint Live v Teamsih.'
+        ],
+        audience: 'Vodje, marketing, prodajne ekipe in uporabniki, ki redno pripravljajo predstavitve za vodstvo ali stranke.',
+        prereq: 'Osnovno poznavanje izdelave predstavitev (priporočena MDA-14).',
+        prereqCodes: ['MDA-14'],
+        content: [
+          'Matrica prosojnic (Slide Master): Razlika med glavno matrico in postavitvami (Layouts), določanje barvne palete, nog in številčenja na enem mestu.',
+          'Dinamika brez kiča: Uporaba prehoda Morph za poudarjanje procesov ali ključnih številk, razdelki (Sections) in interaktivni skok na poglavje (Summary Zoom).',
+          'Podatki in nastop: Pametno lepljenje Excelovih tabel in grafikonov (povezano ali statično), opombe za govorca, bližnjice med nastopom (B, W, laserski kazalnik) in izvoz v optimiziran PDF.'
+        ],
+        lab: 'Priprava mini korporativne predloge v Slide Masterju in izdelava dveh prosojnic s prehodom Morph za prikaz rasti prodaje.'
+      },
+      {
+        order: 16,
+        code: 'MDA-16',
+        module: 3,
+        title: 'Microsoft OneNote: Digitalni zvezek za sestanke in projekte',
+        desc: 'Papirnati zapiski in razpršene Wordove datoteke povzročajo izgubo pomembnih dogovorov. Delavnica predstavi Microsoft OneNote kot centralni digitalni zvezek za organizacijo sestankov, projektne dokumentacije in hitro iskanje kateregakoli zapiska v nekaj sekundah.',
+        goals: [
+          'Vzpostavitev pregledne strukture zvezkov, odsekov in strani za osebno ter timsko delo.',
+          'Neposredna povezava zapiskov z Outlookovimi sestanki in ustvarjanje sledljivih opravil.',
+          'Uporaba oznak (Tags), vgrajenega iskanja besedila v slikah (OCR) in predlog za zapisnike sestankov.'
+        ],
+        audience: 'Vodje, projektni koordinatorji, prodajniki in vsi, ki redno sodelujejo na sestankih.',
+        prereq: 'Osnovno poznavanje okolja Microsoft 365.',
+        prereqCodes: [],
+        content: [
+          'Arhitektura zvezka: Organizacija po projektih, strankah ali oddelkih; razlika med osebnim zvezkom (OneDrive) in deljenim timskim zvezkom v Microsoft Teams.',
+          'Zapisniki in povezava z Outlookom: Uvoz podrobnosti sestanka (udeleženci, dnevni red) z enim klikom, izdelava predloge zapisnika in pošiljanje povzetka po e-pošti.',
+          'Pametno iskanje in zajem: Oznake (Opravilo, Pomembno, Vprašanje), izpis povzetka oznak, vstavljanje PDF-izpisov in kopiranje besedila iz slik ali posnetkov zaslona.'
+        ],
+        lab: 'Kreiranje projektnega zvezka s predlogo za tedenski sestanek, vstavljanje podrobnosti iz Outlooka in označevanje akcijskih korakov z oznakami.'
+      },
+      {
+        order: 17,
+        code: 'MDA-17',
+        module: 3,
+        title: 'Osebna in timska organizacija: Microsoft To Do in Planner',
+        desc: 'Delavnica reši problem pozabljenih obljub in nepreglednega sledenja nalogam v ekipi. Udeleženci povežejo osebno načrtovanje dneva v Microsoft To Do s preglednim projektnim vodenjem ekipe na Kanban tablah v Microsoft Plannerju.',
+        goals: [
+          'Sistematično vodenje dnevnih prioritet v pogledu »Moj dan« (My Day) z avtomatskim prenosom označenih e-sporočil iz Outlooka.',
+          'Postavitev in vodenje timske table v Microsoft Plannerju (vedra, roki, odgovorne osebe, kontrolni seznami).',
+          'Pregled vseh lastnih nalog iz različnih projektov in e-pošte na enem samem mestu.'
+        ],
+        audience: 'Poslovni uporabniki, vodje manjših ekip in projektni sodelavci.',
+        prereq: 'Osnovna uporaba Outlooka in Microsoft Teams.',
+        prereqCodes: [],
+        content: [
+          'Osebni sistem v Microsoft To Do: Dnevno načrtovanje (Moj dan), pametni seznami, ponavljajoče se rutinske naloge in samodejna sinhronizacija z zastavicami v Outlooku.',
+          'Timsko delo v Microsoft Plannerju: Kreiranje načrta v kanalu Teams, postavitev stolpcev (Za narediti / V delu / V pregledu / Končano), dodeljevanje nalog, oznak in podnalog.',
+          'Nadzor nad obremenitvijo: Pogled grafikonov (Charts) in koledarja za hitro prepoznavanje zamud ter povezava Plannerja z aplikacijo To Do (»Dodeljeno meni«).'
+        ],
+        lab: 'Pretvorba dveh e-sporočil v osebne naloge v To Do in postavitev delovne table v Plannerju s petimi projektnimi nalogami, roki in kontrolnim seznamom.'
+      },
+      {
+        order: 18,
+        code: 'MDA-18',
+        module: 3,
+        title: 'Microsoft Forms in Loop: Zbiranje podatkov in živo sodelovanje',
+        desc: 'Delavnica združuje dve izjemno praktični, a pogosto spregledani orodji v Microsoft 365. Udeleženci se naučijo v nekaj minutah pripraviti strukturirane ankete in prijavnice z Microsoft Forms ter uporabljati žive komponente Microsoft Loop za sočasno urejanje tabel in nalog neposredno v e-pošti ali klepetu.',
+        goals: [
+          'Izdelava internih in zunanjih obrazcev, prijavnic in anket z razvejano logiko (Branching).',
+          'Samodejno zbiranje in analiza rezultatov obrazcev v Excelu v realnem času.',
+          'Uporaba komponent Microsoft Loop za živo usklajevanje dnevnega reda, tabel in nalog v Teamsih in Outlooku.'
+        ],
+        audience: 'HR oddelki, marketing, organizatorji dogodkov, projektni vodje in administracija.',
+        prereq: 'Osnovna uporaba Microsoft Teams in Outlooka.',
+        prereqCodes: [],
+        content: [
+          'Microsoft Forms v poslovni praksi: Vrste vprašanj, obvezna polja, pogojno razvejanje vprašanj glede na odgovor, nastavitve anonimnosti in deljenje z zunanjimi strankami.',
+          'Analiza odzivov: Pregled grafičnih povzetkov in povezava rezultatov z živo Excelovo tabelo za nadaljnjo obdelavo.',
+          'Microsoft Loop kot sodobno sodelovanje: Ustvarjanje delovnih prostorov in živih komponent (tabela, seznam opravil, glasovanje), ki se hkrati posodabljajo v Teams, Outlook in OneNote.'
+        ],
+        lab: 'Izdelava kratke prijavnice za interni dogodek z enim razvejanim vprašanjem ter vstavitev žive Loop tabele nalog v sporočilo Teams.'
+      },
+      {
+        order: 19,
+        code: 'MDA-19',
+        module: 4,
+        title: 'Povezan ekosistem Microsoft 365 v praksi',
+        desc: 'Največja vrednost Microsoft 365 nastane šele, ko orodja ne delujejo ločeno, temveč kot povezan delovni tok. Delavnica na enem celovitem poslovnem primeru (od prejema povpraševanja do zaključka projekta) pokaže, kako se Outlook, Teams, SharePoint, OneNote in Planner dopolnjujejo brez podvajanja dela.',
+        goals: [
+          'Razumevanje celovite arhitekture sodelovanja v Microsoft 365 (katero orodje uporabiti ob katerem koraku).',
+          'Postavitev enotnega projektnega središča v Teamsih s pripetimi SharePoint datotekami, Plannerjem in OneNotom.',
+          'Odprava podvojenega pošiljanja dokumentov in ročnega prepisovanja informacij med aplikacijami.'
+        ],
+        audience: 'Projektni vodje, vodje oddelkov in poslovni uporabniki z osnovnim poznavanjem posameznih aplikacij M365.',
+        prereq: 'Poznavanje osnov Teams, SharePoint, Outlook in Planner (priporočen Sklop 1 in 3).',
+        prereqCodes: ['MDA-04', 'MDA-05'],
+        content: [
+          'Zemljevid orodij M365: Jasen odločitveni model »Katero orodje kdaj?« za komunikacijo, shranjevanje, naloge in dokumentacijo.',
+          'End-to-end delovni tok: Prenos ključne e-pošte iz Outlooka v kanal Teams, vzpostavitev projektne mape v SharePointu, vodenje sestankov v OneNotu in delegiranje nalog v Plannerju.',
+          'Centralizacija v zavihkih: Dodajanje ključnih Excelovih poročil, obrazcev Forms in Planner tabel kot zavihkov neposredno v kanal Teams.'
+        ],
+        lab: 'Postavitev vzorčnega projektnega kanala v Teamsih s pripeto strukturo map, projektno tablo Planner in deljenim zapisnikom OneNote.'
+      },
+      {
+        order: 20,
+        code: 'MDA-20',
+        module: 4,
+        title: 'Uvod v Power Automate za ne-programerje',
+        desc: 'Ponavljajoča se administrativna opravila – kot so shranjevanje priponk, pošiljanje opomnikov ali potrjevanje zahtevkov – je mogoče avtomatizirati brez ene vrstice kode. Delavnica uvede poslovne uporabnike v svet osebne avtomatizacije s pripravljenimi predlogami v Microsoft Power Automate.',
+        goals: [
+          'Razumevanje osnovne logike avtomatiziranih tokov: sprožilec (Trigger), dejanje (Action) in pogoj (Condition).',
+          'Uporaba preverjenih Microsoftovih predlog za hitro vzpostavitev prvih osebnih avtomatizacij.',
+          'Testiranje, spremljanje uspešnosti delovanja in varno upravljanje lastnih tokov.'
+        ],
+        audience: 'Naprednejši poslovni uporabniki, administracija, HR, nabava in prodajna podpora.',
+        prereq: 'Dobro poznavanje aplikacij Outlook, Teams, OneDrive/SharePoint in Forms.',
+        prereqCodes: ['MDA-18'],
+        content: [
+          'Logika avtomatizacije brez kode: Vrste tokov (avtomatizirani, načrtovani, ročni), pregled konektorjev v Microsoft 365 in razumevanje omejitev standardnih licenc.',
+          '3 najbolj uporabni poslovni tokovi: Samodejno shranjevanje e-poštnih priponk v SharePoint/OneDrive, samodejno obvestilo v Teams ob novem odgovoru v Forms in potrditveni tok (Approvals).',
+          'Nadzor in vzdrževanje: Testiranje toka, branje zgodovine izvajanj (Run History) in prepoznavanje vzrokov za napake.'
+        ],
+        lab: 'Izdelava in testiranje delujočega toka, ki vsak nov oddan obrazec Microsoft Forms samodejno zapiše v obvestilo v Microsoft Teams in sproži opomnik.'
+      },
+      {
+        order: 21,
+        code: 'MDA-21',
+        module: 4,
+        title: 'Uvod v Power BI za poslovne uporabnike',
+        desc: 'Vse več podjetij prehaja iz statičnih PDF in Excel poročil na interaktivne nadzorne plošče v Power BI. Delavnica je zasnovana za končne poslovne uporabnike (potrošnike poročil), ki želijo suvereno brati, filtrirati, analizirati in izvažati podatke iz objavljenih Power BI poročil.',
+        goals: [
+          'Samostojna navigacija po storitvi Power BI Service in aplikacijah znotraj podjetja.',
+          'Učinkovita uporaba interaktivnih filtrov, navzkrižnega filtriranja (Cross-filtering) in poglabljanja v podrobnosti (Drill-down / Drill-through).',
+          'Nastavitev osebnih zaznamkov, naročnin na poročila po e-pošti in varen izvoz podatkov v Excel ali PowerPoint.'
+        ],
+        audience: 'Vodje, prodajniki, kontrolerji in poslovni uporabniki, ki sprejemajo odločitve na podlagi poročil.',
+        prereq: 'Poznavanje osnov Excelovih grafikonov in vrtilnih tabel (programersko ali DAX znanje ni potrebno).',
+        prereqCodes: ['MDA-09'],
+        content: [
+          'Orientacija v Power BI: Razlika med delovnim prostorom, poročilom (Report) in nadzorno ploščo (Dashboard) ter vključitev poročil v Microsoft Teams.',
+          'Interaktivna analiza: Uporaba filtrirnega podokna, navzkrižno označevanje med grafikoni, spust po hierarhiji (leto – četrtletje – mesec) in osebni zaznamki (Bookmarks).',
+          'Deljenje in sledenje: Nastavitev samodejne e-poštne naročnine (Subscribe), opozoril na mejne vrednosti (Alerts), komentarjev in vstavljanje žive Power BI strani v PowerPoint.'
+        ],
+        lab: 'Analiza vzorčnega prodajnega Power BI poročila z uporabo večstopenjskega filtriranja, shranjevanje osebnega zaznamka za svojo regijo in priprava izvoza povzetka za predstavitev.'
+      },
+      {
+        order: 22,
+        code: 'MDA-22',
+        module: 4,
+        title: 'Microsoft 365 Copilot v vsakodnevnem pisarniškem delu',
+        desc: 'Delavnica pokaže, kako umetna inteligenca neposredno znotraj znanih Microsoftovih aplikacij pospeši pripravo besedil, povzemanje sestankov in analizo podatkov. Služi kot praktičen uvod v delo z generativno umetno inteligenco in naraven most do poglobljene AI Akademije.',
+        goals: [
+          'Razumevanje, kako Microsoft 365 Copilot deluje na podlagi uporabnikovih obstoječih pravic do podatkov.',
+          'Uporaba preverjene strukture navodil (Cilj – Kontekst – Vir – Pričakovana oblika) v Outlooku, Teamsih, Wordu, Excelu in PowerPointu.',
+          'Kritično preverjanje izpisov in zavedanje omejitev AI asistenta v poslovnem okolju.'
+        ],
+        audience: 'Vsi poslovni uporabniki, ki že uporabljajo Microsoft 365 Copilot ali se pripravljajo na njegovo uvedbo v podjetju.',
+        prereq: 'Dobro poznavanje osnovnih aplikacij Microsoft 365.',
+        prereqCodes: [],
+        content: [
+          'Kako deluje Copilot in varnost podatkov: Razlika med spletnim Copilot Chat in licenčnim Microsoft 365 Copilot; zaščita poslovnih podatkov znotraj najemnika (tenant).',
+          'Praktični primeri po aplikacijah: Povzemanje e-poštnih niti v Outlooku; zapisnik in sklepi v Teamsih; osnutek ponudbe v Wordu; pretvorba Worda v PowerPoint; analiza vzorcev in predlog formul v Excelu.',
+          'Zlat standard preverjanja: Prepoznavanje netočnosti, vloga človeškega nadzora in kdaj je potrebna nadgradnja znanja z naprednim inženiringom pozivov (AI Akademija).'
+        ],
+        lab: 'Priprava učinkovitega poslovnega poziva za povzetek sestanka in pretvorbo ključnih točk v osnutek e-pošte za stranko.'
+      },
+      {
+        order: 23,
+        code: 'MDA-23',
+        module: 4,
+        title: 'Varno upravljanje podatkov in skladnost v M365',
+        desc: 'Delo v oblaku in z AI orodji zahteva jasno disciplino pri označevanju in deljenju zaupnih poslovnih ter osebnih podatkov. Delavnica na razumljiv, ne-tehničen način pojasni pravila varnega ravnanja z dokumenti v M365 v skladu z GDPR in internimi varnostnimi politikami.',
+        goals: [
+          'Pravilna uporaba oznak občutljivosti (Sensitivity Labels) pri dokumentih in e-pošti.',
+          'Razumevanje vpliva preširokih pravic na SharePointu na tveganje uhajanja podatkov (tudi pri uporabi Copilota).',
+          'Izvajanje praktične GDPR higiene pri shranjevanju, pošiljanju in brisanju osebnih podatkov strank ali zaposlenih.'
+        ],
+        audience: 'Vsi zaposleni, zlasti vodje, HR, finance, prodaja in skrbniki podatkov.',
+        prereq: 'Poznavanje dela z OneDrive, SharePoint in Outlookom (priporočena MDA-02 in MDA-05).',
+        prereqCodes: ['MDA-02', 'MDA-05'],
+        content: [
+          'Klasifikacija in zaščita dokumentov: Kaj pomenijo oznake Javno, Interno, Zaupno in Strogo zaupno ter kako omejijo posredovanje, tiskanje ali kopiranje.',
+          'Nadzor dostopa v praksi: Pregled, kdo ima dostop do mojih deljenih datotek (Manage Access), odprava »povezav za vsakogar« in nevarnost t. i. oversharinga pred uvedbo AI orodij.',
+          'GDPR in poslovna disciplina: Varno pošiljanje osebnih podatkov (plačilne liste, pogodbe, podatki strank), izogibanje zasebnim naslovom in pravila hrambe.'
+        ],
+        lab: 'Revizija dovoljenj na vzorčni mapi OneDrive/SharePoint, preklic zastarelih zunanjih povezav in označitev zaupnega dokumenta z ustrezno oznako občutljivosti.'
+      },
+      {
+        order: 24,
+        code: 'MDA-24',
+        module: 4,
+        title: 'Digitalna ergonomija in standardi produktivnega delovnega mesta',
+        desc: 'Zaključna delavnica poveže vse pridobljene veščine v trajnostne delovne navade. Namesto nenehnega odzivanja na obvestila udeleženci vzpostavijo osebni standard osredotočenega dela, optimizirajo obvestila v celotnem ekosistemu M365 in pripravijo svoj akcijski načrt za merljiv prihranek časa.',
+        goals: [
+          'Zmanjšanje digitalnih motenj z enotno nastavitvijo obvestil in načinov osredotočenosti (Focus Time / Ne moti) v Windows 11, Teams in Outlooku.',
+          'Izdelava lastnega tedenskega ritma za obdelavo e-pošte, globoko delo in timsko usklajevanje.',
+          'Sinteza najučinkovitejših praks iz vseh 4 sklopov akademije v osebni in timski dogovor o načinu dela.'
+        ],
+        audience: 'Vsi udeleženci Microsoft Desktop Akademije in vodje ekip, ki želijo poenotiti delovne standarde.',
+        prereq: 'Priporočena udeležba pri predhodnih sklopih akademije.',
+        prereqCodes: [],
+        content: [
+          'Cena prekinitev in obvladovanje pozornosti: Kako uskladiti Focus Sessions v Windows 11, status »Ne moti« v Teamsih in rezervacijo časa za fokus (Viva Insights / Outlook).',
+          'Timska pogodba za digitalno delo: Dogovor o pričakovanih odzivnih časih za klepet vs. e-pošto, pravila za sklicevanje sestankov (25/50 min, obvezen dnevni red) in enotno poimenovanje datotek.',
+          'Osebni pregled in naslednji koraki: Merjenje prihranjenega časa po akademiji, vzdrževanje navad in opredelitev naslednje stopnje razvoja kompetenc (specialistični tečaji ali AI Akademija).'
+        ],
+        lab: 'Izpolnitev osebnega akcijskega načrta »5 pravil mojega digitalnega delovnika« in izvedba celovite revizije nastavitev obvestil na delovni napravi.'
+      }
+    ];
+
+    // =========================================================================
+    // 1.5. UNIQUE VECTOR ILLUSTRATIONS (INLINE SVG) FOR ALL 24 WORKSHOPS
+    // =========================================================================
+    const WORKSHOP_VISUALS = {
+      'MDA-01': {
+        bg: 'linear-gradient(135deg, #e6f2fc 0%, #f4f9ff 100%)',
+        accent: '#0078d4',
+        tool: 'Windows 11',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="110" height="72" rx="8" fill="#ffffff" stroke="#0078d4" stroke-width="2"/>
+          <rect x="26" y="16" width="48" height="60" rx="4" fill="#dbeafe" stroke="#0078d4" stroke-width="1.5"/>
+          <rect x="78" y="16" width="46" height="28" rx="4" fill="#93c5fd" stroke="#0078d4" stroke-width="1.5"/>
+          <rect x="78" y="48" width="46" height="28" rx="4" fill="#bfdbfe" stroke="#0078d4" stroke-width="1.5"/>
+          <rect x="32" y="24" width="26" height="4" rx="2" fill="#0078d4"/>
+          <rect x="32" y="32" width="36" height="3" rx="1.5" fill="#60a5fa"/>
+          <rect x="32" y="39" width="30" height="3" rx="1.5" fill="#60a5fa"/>
+          <rect x="114" y="54" width="48" height="26" rx="6" fill="#004b93" stroke="#ffffff" stroke-width="2"/>
+          <text x="138" y="71" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">Win+V</text>
+        </svg>`
+      },
+      'MDA-02': {
+        bg: 'linear-gradient(135deg, #fef2f2 0%, #eff6ff 100%)',
+        accent: '#dc2626',
+        tool: 'Kibernetska varnost',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M72 12L104 22V48C104 66 90 79 72 86C54 79 40 66 40 48V22L72 12Z" fill="#004b93" stroke="#ffffff" stroke-width="2"/>
+          <rect x="61" y="44" width="22" height="18" rx="4" fill="#f39200"/>
+          <path d="M66 44V38C66 34.7 68.7 32 72 32C75.3 32 78 34.7 78 38V44" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="72" cy="53" r="2.5" fill="#ffffff"/>
+          <rect x="108" y="20" width="46" height="24" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+          <path d="M114 26L131 36L148 26" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="112" y1="42" x2="150" y2="22" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="112" y="54" width="42" height="20" rx="10" fill="#10b981"/>
+          <text x="133" y="68" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="Inter, sans-serif">MFA ✓</text>
+        </svg>`
+      },
+      'MDA-03': {
+        bg: 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%)',
+        accent: '#0f6cbd',
+        tool: 'Outlook',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="22" width="76" height="54" rx="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+          <path d="M28 26L64 52L100 26" stroke="#0f6cbd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M110 26H150L136 44V62L124 68V44L110 26Z" fill="#dbeafe" stroke="#0f6cbd" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="102" cy="24" r="13" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="102" y="28" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Inter, sans-serif">0</text>
+          <rect x="38" y="62" width="52" height="6" rx="3" fill="#e0f2fe"/>
+        </svg>`
+      },
+      'MDA-04': {
+        bg: 'linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%)',
+        accent: '#5b5fc7',
+        tool: 'Microsoft Teams',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="14" width="106" height="68" rx="10" fill="#ffffff" stroke="#5b5fc7" stroke-width="2"/>
+          <rect x="28" y="20" width="44" height="36" rx="6" fill="#e0e7ff"/>
+          <circle cx="50" cy="34" r="7" fill="#5b5fc7"/>
+          <path d="M38 52C38 46.5 43.4 43 50 43C56.6 43 62 46.5 62 52" fill="#818cf8"/>
+          <rect x="78" y="20" width="44" height="36" rx="6" fill="#ede9fe"/>
+          <circle cx="100" cy="34" r="7" fill="#7c3aed"/>
+          <path d="M88 52C88 46.5 93.4 43 100 43C106.6 43 112 46.5 112 52" fill="#a78bfa"/>
+          <rect x="52" y="64" width="46" height="10" rx="5" fill="#5b5fc7"/>
+          <circle cx="144" cy="36" r="18" fill="#5b5fc7" stroke="#ffffff" stroke-width="2"/>
+          <text x="144" y="42" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="Inter, sans-serif">@</text>
+        </svg>`
+      },
+      'MDA-05': {
+        bg: 'linear-gradient(135deg, #e0f7fa 0%, #eef6ff 100%)',
+        accent: '#038387',
+        tool: 'OneDrive & SharePoint',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M52 68H112C123 68 131 60 131 50C131 41 124 33 115 32C111 20 99 12 86 12C71 12 59 23 57 37C46 38 38 46 38 56C38 63 44 68 52 68Z" fill="#ffffff" stroke="#038387" stroke-width="2.2"/>
+          <path d="M76 42L86 32L96 42M86 32V56" stroke="#038387" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="64" r="16" fill="#0078d4" stroke="#ffffff" stroke-width="2"/>
+          <path d="M136 56V64L142 67" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="26" y="18" width="28" height="14" rx="7" fill="#038387"/>
+          <text x="40" y="28" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" font-family="Inter, sans-serif">v3.0</text>
+        </svg>`
+      },
+      'MDA-06': {
+        bg: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%)',
+        accent: '#107c41',
+        tool: 'Excel Tabele',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="14" width="128" height="68" rx="8" fill="#ffffff" stroke="#107c41" stroke-width="2"/>
+          <path d="M26 22C26 17.6 29.6 14 34 14H146C150.4 14 154 17.6 154 22V32H26V22Z" fill="#107c41"/>
+          <rect x="34" y="21" width="24" height="4" rx="2" fill="#ffffff"/>
+          <rect x="76" y="21" width="24" height="4" rx="2" fill="#ffffff"/>
+          <rect x="118" y="21" width="20" height="4" rx="2" fill="#ffffff"/>
+          <rect x="26" y="32" width="128" height="16" fill="#ecfdf5"/>
+          <rect x="26" y="64" width="128" height="16" fill="#ecfdf5"/>
+          <line x1="68" y1="32" x2="68" y2="82" stroke="#a7f3d0" stroke-width="1.5"/>
+          <line x1="110" y1="32" x2="110" y2="82" stroke="#a7f3d0" stroke-width="1.5"/>
+          <rect x="134" y="36" width="14" height="10" rx="2" fill="#107c41"/>
+          <path d="M138 40L141 43L144 40" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      'MDA-07': {
+        bg: 'linear-gradient(135deg, #ecfdf5 0%, #f7fee7 100%)',
+        accent: '#107c41',
+        tool: 'Excel Formule',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="16" width="140" height="28" rx="8" fill="#ffffff" stroke="#107c41" stroke-width="2"/>
+          <rect x="20" y="16" width="34" height="28" rx="8" fill="#107c41"/>
+          <text x="37" y="34" text-anchor="middle" fill="#ffffff" font-size="13" font-style="italic" font-weight="800" font-family="Georgia, serif">fx</text>
+          <text x="64" y="34" fill="#107c41" font-size="11" font-weight="700" font-family="monospace">=SUMIFS(...)</text>
+          <rect x="26" y="56" width="38" height="24" rx="6" fill="#d1fae5" stroke="#107c41" stroke-width="1.5"/>
+          <text x="45" y="72" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800">IF</text>
+          <path d="M64 68H80" stroke="#107c41" stroke-width="2" stroke-linecap="round"/>
+          <rect x="80" y="56" width="42" height="24" rx="6" fill="#fef3c7" stroke="#f39200" stroke-width="1.5"/>
+          <text x="101" y="72" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">$A$1</text>
+          <path d="M122 68H134" stroke="#107c41" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="144" cy="68" r="11" fill="#107c41"/>
+          <path d="M139 68L142.5 71.5L149 64.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      'MDA-08': {
+        bg: 'linear-gradient(135deg, #e6f4ea 0%, #f0fdf4 100%)',
+        accent: '#185c37',
+        tool: 'XLOOKUP / VLOOKUP',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="48" height="58" rx="6" fill="#ffffff" stroke="#185c37" stroke-width="2"/>
+          <rect x="18" y="18" width="48" height="14" rx="6" fill="#185c37"/>
+          <rect x="24" y="40" width="36" height="10" rx="3" fill="#bbf7d0"/>
+          <rect x="114" y="18" width="48" height="58" rx="6" fill="#ffffff" stroke="#185c37" stroke-width="2"/>
+          <rect x="114" y="18" width="48" height="14" rx="6" fill="#107c41"/>
+          <rect x="120" y="54" width="36" height="10" rx="3" fill="#fde68a"/>
+          <path d="M68 45C84 45 96 59 112 59" stroke="#f39200" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="90" cy="48" r="13" fill="#ffffff" stroke="#185c37" stroke-width="2.2"/>
+          <text x="90" y="52" text-anchor="middle" fill="#185c37" font-size="11" font-weight="800">X</text>
+        </svg>`
+      },
+      'MDA-09': {
+        bg: 'linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%)',
+        accent: '#107c41',
+        tool: 'Vrtilne tabele',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="14" width="90" height="68" rx="8" fill="#ffffff" stroke="#107c41" stroke-width="2"/>
+          <rect x="20" y="14" width="28" height="68" rx="8" fill="#d1fae5"/>
+          <rect x="20" y="14" width="90" height="20" rx="8" fill="#107c41"/>
+          <path d="M62 46H96M62 60H86" stroke="#107c41" stroke-width="3" stroke-linecap="round"/>
+          <rect x="118" y="16" width="42" height="64" rx="8" fill="#ffffff" stroke="#004b93" stroke-width="1.8"/>
+          <rect x="124" y="24" width="30" height="10" rx="3" fill="#004b93"/>
+          <rect x="124" y="39" width="30" height="10" rx="3" fill="#dbeafe"/>
+          <rect x="124" y="54" width="30" height="10" rx="3" fill="#f39200"/>
+        </svg>`
+      },
+      'MDA-10': {
+        bg: 'linear-gradient(135deg, #f0fdf4 0%, #fff7ed 100%)',
+        accent: '#107c41',
+        tool: 'Dashboard & Grafikoni',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="12" width="140" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+          <rect x="34" y="52" width="16" height="22" rx="3" fill="#93c5fd"/>
+          <rect x="58" y="40" width="16" height="34" rx="3" fill="#107c41"/>
+          <rect x="82" y="30" width="16" height="44" rx="3" fill="#004b93"/>
+          <rect x="106" y="44" width="16" height="30" rx="3" fill="#f39200"/>
+          <path d="M42 46L66 32L90 24L114 36L138 22" stroke="#f39200" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="138" cy="22" r="4" fill="#f39200"/>
+          <rect x="130" y="50" width="20" height="8" rx="3" fill="#dcfce7"/>
+          <rect x="130" y="62" width="20" height="8" rx="3" fill="#fee2e2"/>
+        </svg>`
+      },
+      'MDA-11': {
+        bg: 'linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)',
+        accent: '#0e6b4e',
+        tool: 'Power Query',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="34" height="22" rx="4" fill="#ffffff" stroke="#0e6b4e" stroke-width="1.8"/>
+          <text x="35" y="32" text-anchor="middle" fill="#0e6b4e" font-size="9" font-weight="800">CSV</text>
+          <rect x="18" y="52" width="34" height="22" rx="4" fill="#ffffff" stroke="#107c41" stroke-width="1.8"/>
+          <text x="35" y="66" text-anchor="middle" fill="#107c41" font-size="9" font-weight="800">XLS</text>
+          <path d="M54 29L74 44M54 63L74 50" stroke="#0e6b4e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M74 28H114L100 48V68L88 74V48L74 28Z" fill="#d1fae5" stroke="#0e6b4e" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="140" cy="48" r="18" fill="#0e6b4e"/>
+          <path d="M132 48A8 8 0 1 1 144 55" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M144 50V56H138" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      'MDA-12': {
+        bg: 'linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%)',
+        accent: '#2b579a',
+        tool: 'Word Dokumenti',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="10" width="92" height="76" rx="8" fill="#ffffff" stroke="#2b579a" stroke-width="2"/>
+          <rect x="44" y="10" width="92" height="18" rx="8" fill="#2b579a"/>
+          <rect x="54" y="17" width="38" height="4" rx="2" fill="#ffffff"/>
+          <rect x="54" y="36" width="22" height="10" rx="3" fill="#dbeafe"/>
+          <text x="65" y="44" text-anchor="middle" fill="#2b579a" font-size="8" font-weight="800">H1</text>
+          <rect x="82" y="39" width="44" height="4" rx="2" fill="#64748b"/>
+          <rect x="54" y="52" width="22" height="10" rx="3" fill="#e0f2fe"/>
+          <text x="65" y="60" text-anchor="middle" fill="#0369a1" font-size="8" font-weight="800">H2</text>
+          <rect x="82" y="55" width="36" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="54" y="69" width="72" height="4" rx="2" fill="#cbd5e1"/>
+        </svg>`
+      },
+      'MDA-13': {
+        bg: 'linear-gradient(135deg, #eff6ff 0%, #fef2f2 100%)',
+        accent: '#185abd',
+        tool: 'Word Timsko delo',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="14" width="74" height="68" rx="8" fill="#ffffff" stroke="#185abd" stroke-width="2"/>
+          <line x1="40" y1="30" x2="90" y2="30" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="44" x2="84" y2="44" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="58" x2="88" y2="58" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+          <rect x="108" y="18" width="46" height="26" rx="8" fill="#fef3c7" stroke="#f39200" stroke-width="1.8"/>
+          <rect x="116" y="27" width="30" height="3" rx="1.5" fill="#d97706"/>
+          <rect x="116" y="34" width="20" height="3" rx="1.5" fill="#d97706"/>
+          <rect x="112" y="54" width="42" height="26" rx="6" fill="#185abd"/>
+          <path d="M116 58L133 69L150 58" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      'MDA-14': {
+        bg: 'linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%)',
+        accent: '#d24726',
+        tool: 'PowerPoint',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="14" width="132" height="68" rx="8" fill="#ffffff" stroke="#d24726" stroke-width="2"/>
+          <rect x="34" y="24" width="54" height="7" rx="3.5" fill="#d24726"/>
+          <rect x="34" y="38" width="46" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="34" y="47" width="38" height="4" rx="2" fill="#cbd5e1"/>
+          <circle cx="122" cy="48" r="20" fill="#fed7aa"/>
+          <path d="M122 48V28A20 20 0 0 1 142 48H122Z" fill="#d24726"/>
+          <rect x="34" y="60" width="34" height="12" rx="4" fill="#f39200"/>
+        </svg>`
+      },
+      'MDA-15': {
+        bg: 'linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%)',
+        accent: '#b7472a',
+        tool: 'PowerPoint Napredno',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="26" width="84" height="52" rx="6" fill="#ffedd5" stroke="#b7472a" stroke-width="1.5"/>
+          <rect x="38" y="18" width="84" height="52" rx="6" fill="#fed7aa" stroke="#b7472a" stroke-width="1.5"/>
+          <rect x="54" y="12" width="100" height="62" rx="8" fill="#ffffff" stroke="#b7472a" stroke-width="2.2"/>
+          <rect x="64" y="22" width="42" height="6" rx="3" fill="#b7472a"/>
+          <circle cx="80" cy="48" r="10" fill="#f39200"/>
+          <path d="M96 48H116" stroke="#b7472a" stroke-width="2.2" stroke-dasharray="3 3" stroke-linecap="round"/>
+          <rect x="122" y="38" width="20" height="20" rx="5" fill="#004b93"/>
+        </svg>`
+      },
+      'MDA-16': {
+        bg: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)',
+        accent: '#7719aa',
+        tool: 'Microsoft OneNote',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="12" width="102" height="72" rx="8" fill="#ffffff" stroke="#7719aa" stroke-width="2"/>
+          <rect x="34" y="12" width="24" height="72" rx="8" fill="#7719aa"/>
+          <rect x="136" y="20" width="12" height="16" rx="3" fill="#f39200"/>
+          <rect x="136" y="40" width="12" height="16" rx="3" fill="#10b981"/>
+          <rect x="136" y="60" width="12" height="16" rx="3" fill="#0078d4"/>
+          <rect x="68" y="26" width="12" height="12" rx="3" fill="#f3e8ff" stroke="#7719aa" stroke-width="1.8"/>
+          <path d="M71 32L73.5 34.5L78 29.5" stroke="#7719aa" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="86" y="30" width="38" height="4" rx="2" fill="#64748b"/>
+          <rect x="68" y="48" width="12" height="12" rx="3" fill="#f3e8ff" stroke="#7719aa" stroke-width="1.8"/>
+          <rect x="86" y="52" width="32" height="4" rx="2" fill="#94a3b8"/>
+        </svg>`
+      },
+      'MDA-17': {
+        bg: 'linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)',
+        accent: '#31752f',
+        tool: 'To Do & Planner',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="14" width="44" height="68" rx="8" fill="#ffffff" stroke="#2564cf" stroke-width="2"/>
+          <circle cx="30" cy="30" r="5" fill="#2564cf"/>
+          <rect x="39" y="28" width="17" height="4" rx="2" fill="#94a3b8"/>
+          <circle cx="30" cy="48" r="5" fill="#10b981"/>
+          <rect x="39" y="46" width="17" height="4" rx="2" fill="#94a3b8"/>
+          <circle cx="30" cy="66" r="5" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="39" y="64" width="15" height="4" rx="2" fill="#cbd5e1"/>
+          <rect x="72" y="14" width="90" height="68" rx="8" fill="#ffffff" stroke="#31752f" stroke-width="2"/>
+          <rect x="80" y="22" width="22" height="52" rx="4" fill="#dcfce7"/>
+          <rect x="106" y="22" width="22" height="36" rx="4" fill="#fef3c7"/>
+          <rect x="132" y="22" width="22" height="44" rx="4" fill="#dbeafe"/>
+        </svg>`
+      },
+      'MDA-18': {
+        bg: 'linear-gradient(135deg, #e0f7fa 0%, #f0fdfa 100%)',
+        accent: '#038387',
+        tool: 'Forms & Loop',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="14" width="66" height="68" rx="8" fill="#ffffff" stroke="#038387" stroke-width="2"/>
+          <circle cx="36" cy="32" r="5" fill="#038387"/>
+          <rect x="46" y="30" width="32" height="4" rx="2" fill="#64748b"/>
+          <circle cx="36" cy="48" r="5" stroke="#038387" stroke-width="2"/>
+          <rect x="46" y="46" width="28" height="4" rx="2" fill="#94a3b8"/>
+          <circle cx="36" cy="64" r="5" fill="#f39200"/>
+          <rect x="46" y="62" width="30" height="4" rx="2" fill="#64748b"/>
+          <path d="M114 48C114 34 125 24 138 24C151 24 160 34 160 48C160 62 151 72 138 72H114V48Z" fill="#038387" fill-opacity="0.15" stroke="#038387" stroke-width="3"/>
+          <circle cx="137" cy="48" r="9" fill="#038387"/>
+        </svg>`
+      },
+      'MDA-19': {
+        bg: 'linear-gradient(135deg, #eef5fc 0%, #f0f9ff 100%)',
+        accent: '#004b93',
+        tool: 'Ekosistem M365',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="90" y1="48" x2="46" y2="24" stroke="#93c5fd" stroke-width="2.2"/>
+          <line x1="90" y1="48" x2="134" y2="24" stroke="#93c5fd" stroke-width="2.2"/>
+          <line x1="90" y1="48" x2="46" y2="72" stroke="#93c5fd" stroke-width="2.2"/>
+          <line x1="90" y1="48" x2="134" y2="72" stroke="#93c5fd" stroke-width="2.2"/>
+          <circle cx="46" cy="24" r="11" fill="#0f6cbd"/>
+          <circle cx="134" cy="24" r="11" fill="#5b5fc7"/>
+          <circle cx="46" cy="72" r="11" fill="#107c41"/>
+          <circle cx="134" cy="72" r="11" fill="#f39200"/>
+          <circle cx="90" cy="48" r="18" fill="#004b93" stroke="#ffffff" stroke-width="3"/>
+          <text x="90" y="52" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="Inter, sans-serif">M365</text>
+        </svg>`
+      },
+      'MDA-20': {
+        bg: 'linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%)',
+        accent: '#0066ff',
+        tool: 'Power Automate',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="30" width="38" height="36" rx="8" fill="#0066ff"/>
+          <path d="M39 38L31 49H37L35 58L43 47H37L39 38Z" fill="#ffffff"/>
+          <path d="M56 48H72" stroke="#0066ff" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="90,26 112,48 90,70 68,48" fill="#ffffff" stroke="#f39200" stroke-width="2.2"/>
+          <text x="90" y="52" text-anchor="middle" fill="#d97706" font-size="10" font-weight="800">IF</text>
+          <path d="M112 48H126" stroke="#0066ff" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="126" y="30" width="36" height="36" rx="8" fill="#10b981"/>
+          <path d="M137 48L142 53L152 43" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      'MDA-21': {
+        bg: 'linear-gradient(135deg, #fefce8 0%, #fff7ed 100%)',
+        accent: '#d98200',
+        tool: 'Power BI',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="12" width="132" height="72" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+          <rect x="44" y="52" width="18" height="22" rx="4" fill="#fde047"/>
+          <rect x="70" y="38" width="18" height="36" rx="4" fill="#facc15"/>
+          <rect x="96" y="24" width="18" height="50" rx="4" fill="#eab308"/>
+          <rect x="124" y="26" width="22" height="8" rx="4" fill="#fef08a"/>
+          <rect x="124" y="40" width="22" height="8" rx="4" fill="#004b93"/>
+          <rect x="124" y="54" width="22" height="8" rx="4" fill="#f39200"/>
+        </svg>`
+      },
+      'MDA-22': {
+        bg: 'linear-gradient(135deg, #eef2ff 0%, #fdf4ff 50%, #fff7ed 100%)',
+        accent: '#6366f1',
+        tool: 'Microsoft 365 Copilot',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="copilotGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0078d4"/>
+              <stop offset="50%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#f39200"/>
+            </linearGradient>
+          </defs>
+          <path d="M56 20L61 38L79 43L61 48L56 66L51 48L33 43L51 38L56 20Z" fill="url(#copilotGrad)"/>
+          <path d="M84 16L86.5 24L94.5 26.5L86.5 29L84 37L81.5 29L73.5 26.5L81.5 24L84 16Z" fill="#f39200"/>
+          <rect x="92" y="34" width="66" height="42" rx="10" fill="#ffffff" stroke="url(#copilotGrad)" stroke-width="2.2"/>
+          <rect x="102" y="46" width="46" height="4" rx="2" fill="#6366f1"/>
+          <rect x="102" y="55" width="34" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="102" y="64" width="22" height="4" rx="2" fill="#f39200"/>
+        </svg>`
+      },
+      'MDA-23': {
+        bg: 'linear-gradient(135deg, #f1f5f9 0%, #eef5fc 100%)',
+        accent: '#004b93',
+        tool: 'Skladnost & GDPR',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="14" width="76" height="68" rx="8" fill="#ffffff" stroke="#004b93" stroke-width="2"/>
+          <rect x="40" y="24" width="56" height="14" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="68" y="34" text-anchor="middle" fill="#dc2626" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">ZAUPNO</text>
+          <rect x="40" y="46" width="52" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="40" y="56" width="42" height="4" rx="2" fill="#cbd5e1"/>
+          <path d="M130 22L152 30V48C152 62 142 72 130 78C118 72 108 62 108 48V30L130 22Z" fill="#004b93"/>
+          <text x="130" y="54" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="Inter, sans-serif">GDPR</text>
+        </svg>`
+      },
+      'MDA-24': {
+        bg: 'linear-gradient(135deg, #fff5e6 0%, #eef5fc 100%)',
+        accent: '#f39200',
+        tool: 'Digitalna ergonomija',
+        svg: `<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="62" cy="48" r="28" fill="#ffffff" stroke="#004b93" stroke-width="2.5"/>
+          <path d="M62 20A28 28 0 0 1 90 48" stroke="#f39200" stroke-width="5" stroke-linecap="round"/>
+          <path d="M62 34V48L72 54" stroke="#004b93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="128" cy="34" r="15" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+          <rect x="120" y="32" width="16" height="4" rx="2" fill="#dc2626"/>
+          <path d="M106 72C116 72 120 58 130 58C140 58 144 72 154 72" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    function getWorkshopVisual(code) {
+      try {
+        if (WORKSHOP_VISUALS && WORKSHOP_VISUALS[code]) {
+          return WORKSHOP_VISUALS[code];
+        }
+      } catch (e) {
+        console.error('Napaka pri nalaganju ilustracije za', code, e);
+      }
+      return {
+        bg: 'linear-gradient(135deg, #eef5fc 0%, #f6f8fb 100%)',
+        accent: '#004b93',
+        tool: 'Microsoft 365',
+        svg: '<svg viewBox="0 0 180 96" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="18" width="120" height="60" rx="10" fill="#ffffff" stroke="#004b93" stroke-width="2"/><text x="90" y="53" text-anchor="middle" fill="#004b93" font-size="14" font-weight="800" font-family="Inter, sans-serif">M365</text></svg>'
+      };
+    }
+
+    // =========================================================================
+    // 2. DATA: PROFILES, SCOPES & 12 QUIZ QUESTIONS
+    // =========================================================================
+    const SCOPE_OPTIONS = [
+      { id: '6', label: 'Hitri paket', sub: 'do 6 delavnic', limit: 6 },
+      { id: '10', label: 'Standardni', sub: 'do 10 delavnic', limit: 10 },
+      { id: '14', label: 'Celoviti', sub: 'do 14 delavnic', limit: 14 },
+      { id: 'all', label: 'Vse relevantne', sub: 'brez omejitve', limit: 24 }
+    ];
+
+    // =========================================================================
+    // 2. DATA: PROFILES & 12 QUIZ QUESTIONS
+    // =========================================================================
+    const PROFILES = [
+      {
+        id: 'splosni',
+        name: 'Splošni poslovni uporabnik / Administracija',
+        desc: 'Vsakodnevno pisarniško delo, e-pošta, dokumenti in preglednice.',
+        recommendedCodes: ['MDA-01', 'MDA-03', 'MDA-05', 'MDA-06', 'MDA-12', 'MDA-24']
+      },
+      {
+        id: 'prodaja',
+        name: 'Prodaja in marketing',
+        desc: 'Ponudbe, predstavitve za stranke, prodajni pregledi in sestanki.',
+        recommendedCodes: ['MDA-04', 'MDA-07', 'MDA-10', 'MDA-14', 'MDA-15', 'MDA-22']
+      },
+      {
+        id: 'finance',
+        name: 'Finance, kontroling in analitika',
+        desc: 'Obdelava velikih baz podatkov, poročila, Excel in Power BI.',
+        recommendedCodes: ['MDA-06', 'MDA-08', 'MDA-09', 'MDA-10', 'MDA-11', 'MDA-21']
+      },
+      {
+        id: 'vodja',
+        name: 'Vodja ekipe / Projektni vodja',
+        desc: 'Vodenje sestankov, projektni tokovi, delegiranje in nadzor.',
+        recommendedCodes: ['MDA-04', 'MDA-16', 'MDA-17', 'MDA-19', 'MDA-21', 'MDA-24']
+      },
+      {
+        id: 'hr',
+        name: 'HR in pravna služba',
+        desc: 'Pogodbe, revizije, personalizirani dopisi, obrazci in GDPR.',
+        recommendedCodes: ['MDA-02', 'MDA-12', 'MDA-13', 'MDA-18', 'MDA-20', 'MDA-23']
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // Sklop 1 (3 vprašanja)
+      {
+        id: 1, module: 1, codes: ['MDA-01'],
+        question: 'Kako v Windows 11 odprete zgodovino odložišča (več predhodno kopiranih besedil) in hitro uredite okna na zaslonu?',
+        options: [
+          { text: 'Z bližnjico Win + V za zgodovino odložišča ter orodjem Snap Layouts za razporejanje oken.', correct: true },
+          { text: 'Z bližnjico Ctrl + Alt + V za zgodovino odložišča ter ročnim spreminjanjem velikosti vsakega okna.', correct: false },
+          { text: 'Windows 11 podpira le zadnje kopirano besedilo, za več besedil je potreben zunanji program.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 2, module: 1, codes: ['MDA-02', 'MDA-23'],
+        question: 'Kaj pomeni napad »MFA fatigue« in kako pravilno ravnati s sumljivo povezavo ali občutljivimi podatki?',
+        options: [
+          { text: 'Ponavljajoči se lažni zahtevki za potrditev prijave v Authenticatorju; povezavo preverimo brez klika in incident prijavimo IT.', correct: true },
+          { text: 'Počasno delovanje gesel zaradi predolgega gesla; povezavo odpremo v brskalniku v načinu brez beleženja zgodovine.', correct: false },
+          { text: 'Napaka pri posodobitvi sistema Windows, ki jo odpravimo tako, da enkrat potrdimo zahtevek v aplikaciji Authenticator.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 3, module: 1, codes: ['MDA-03', 'MDA-04', 'MDA-05'],
+        question: 'Kje naj bo shranjen dokument, ki ga sočasno ureja celoten projektni tim, in kako ga pravilno delimo?',
+        options: [
+          { text: 'V SharePointu / Teams kanalu, delimo pa povezavo namesto priponke, z nastavljenimi pravicami in zgodovino različic.', correct: true },
+          { text: 'Na namizju vodje projekta, ki vsakič po e-pošti pošlje novo priponko z oznako v2, v3, končna.', correct: false },
+          { text: 'V osebnem OneDrive z javno povezavo »Vsakdo s povezavo lahko ureja«, da ni težav z dostopom.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+
+      // Sklop 2 (3 vprašanja)
+      {
+        id: 4, module: 2, codes: ['MDA-06', 'MDA-07'],
+        question: 'Zakaj v Excelu navaden obseg pretvorimo v pametno tabelo (Ctrl+T) in katero funkcijo uporabimo za seštevanje po več pogojih (npr. regija in mesec)?',
+        options: [
+          { text: 'Za samodejno širjenje formul, oblikovanja in sklicev ter uporabo funkcije SUMIFS za večpogojno seštevanje.', correct: true },
+          { text: 'Samo za lepše obarvane vrstice, za večpogojno seštevanje pa vedno uporabimo funkcijo SUM.', correct: false },
+          { text: 'Za zaklepanje celic pred urejanjem, za večpogojno seštevanje pa uporabimo VLOOKUP.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 5, module: 2, codes: ['MDA-08', 'MDA-09'],
+        question: 'Katera je ključna prednost funkcije XLOOKUP pred VLOOKUP in za kaj so najmočnejše vrtilne tabele (Pivot Tables)?',
+        options: [
+          { text: 'XLOOKUP išče v levo in desno brez štetja stolpcev ter ima privzeto vrednost ob nenajdenem zadetku; vrtilne tabele povzamejo tisoče vrstic brez pisanja formul.', correct: true },
+          { text: 'XLOOKUP deluje samo v prvem stolpcu, vrtilne tabele pa so namenjene predvsem oblikovanju pisav in barv.', correct: false },
+          { text: 'Med XLOOKUP in VLOOKUP ni funkcionalne razlike, vrtilne tabele pa zahtevajo pisanje makrojev VBA.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 6, module: 2, codes: ['MDA-10', 'MDA-11'],
+        question: 'Kako v Excelu avtomatizirate ponavljajoče se mesečno čiščenje in združevanje več CSV datotek iz iste mape brez programiranja?',
+        options: [
+          { text: 'Z orodjem Power Query (uvoz iz mape / Append in posneti koraki čiščenja), ki ga nato osvežimo z enim klikom na »Osveži«.', correct: true },
+          { text: 'Z ročnim kopiranjem in lepljenjem vsake CSV datoteke na dno obstoječega lista vsak mesec znova.', correct: false },
+          { text: 'S funkcijo Pogojno oblikovanje (Conditional Formatting) in mini grafikoni Sparklines.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+
+      // Sklop 3 (3 vprašanja)
+      {
+        id: 7, module: 3, codes: ['MDA-12', 'MDA-13'],
+        question: 'Kako v Wordu zagotovite samodejno kazalo vsebine ter postavite eno ležečo stran sredi pokončnega dokumenta?',
+        options: [
+          { text: 'Z uporabo naslovnih slogov (Styles: Naslov 1, 2, 3) in prelomov odsekov (Section Breaks).', correct: true },
+          { text: 'Z ročnim krepkim oblikovanjem naslovov in navadnim prelomom strani (Ctrl+Enter).', correct: false },
+          { text: 'Word ne omogoča kombiniranja pokončnih in ležečih strani v istem dokumentu.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 8, module: 3, codes: ['MDA-14', 'MDA-15'],
+        question: 'Kje v PowerPointu na enem mestu trajno določite korporativni logotip, pisave in postavitve za vse prosojnice ter kateri prehod omogoča tekoče animiranje elementov med slajdi?',
+        options: [
+          { text: 'V matrici prosojnic (Slide Master) in s prehodom Morph.', correct: true },
+          { text: 'S kopiranjem logotipa na vsako prosojnico posebej in z animacijo »Prilet«.', correct: false },
+          { text: 'V pogledu za predstavitelja (Presenter View) in s prehodom »Zavesa«.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 9, module: 3, codes: ['MDA-16', 'MDA-17', 'MDA-18'],
+        question: 'Kako v Microsoft 365 najbolje združite zapiske sestankov, osebne naloge, timske table in živo sourejanje tabele neposredno v klepetu?',
+        options: [
+          { text: 'OneNote za zapiske, To Do + Planner za osebne/timske naloge ter Microsoft Loop komponente in Forms za zbiranje podatkov.', correct: true },
+          { text: 'Vse zapiske, ankete in projektne naloge vodimo v eni sami Wordovi datoteki, ki jo pošiljamo po e-pošti.', correct: false },
+          { text: 'Za vse naloge in ankete uporabljamo izključno beležnico Notepad in Excelove priponke.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+
+      // Sklop 4 (3 vprašanja)
+      {
+        id: 10, module: 4, codes: ['MDA-19', 'MDA-20'],
+        question: 'Kateri trije osnovni gradniki sestavljajo tok brez kode v Microsoft Power Automate (npr. za samodejno shranjevanje priponk ali obvestilo ob oddaji Forms)?',
+        options: [
+          { text: 'Sprožilec (Trigger), dejanje (Action) in pogoj (Condition).', correct: true },
+          { text: 'Makro (Macro), skripta (Script) in strežnik (Server).', correct: false },
+          { text: 'Vrtilna tabela (Pivot), grafikon (Chart) in razčlenjevalnik (Slicer).', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 11, module: 4, codes: ['MDA-21'],
+        question: 'Kaj omogoča Power BI končnim poslovnim uporabnikom (potrošnikom poročil) brez poznavanja DAX-a ali programiranja?',
+        options: [
+          { text: 'Interaktivno navzkrižno filtriranje, poglabljanje po hierarhiji (Drill-down), osebne zaznamke in e-poštne naročnine na poročila.', correct: true },
+          { text: 'Samo ogled statičnih PDF posnetkov zaslona brez možnosti filtriranja ali izvoza.', correct: false },
+          { text: 'Power BI je namenjen izključno IT-razvijalcem za pisanje SQL poizvedb.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      },
+      {
+        id: 12, module: 4, codes: ['MDA-22', 'MDA-24'],
+        question: 'Katera je preverjena struktura poziva (prompta) za Microsoft 365 Copilot in kako v praksi preprečimo t. i. oversharing ter digitalne prekinitve?',
+        options: [
+          { text: 'Cilj – Kontekst – Vir – Pričakovana oblika; redna revizija dovoljenj/oznak občutljivosti in usklajen Focus Time / Ne moti.', correct: true },
+          { text: 'Kratka ključna beseda brez konteksta; deljenje vseh map z vsemi zaposlenimi in stalno vklopljena zvočna obvestila.', correct: false },
+          { text: 'Copilot deluje brez navodil in samodejno popravi vsa napačna dovoljenja v SharePointu.', correct: false },
+          { text: 'Tega še ne poznam / nisem prepričan-a.', correct: false, unsure: true }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let selectedProfileId = 'splosni';
+    let selectedScopeId = 'all';
+    let currentQuestionIdx = 0;
+    let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let quizCompleted = false;
+    let activeCatalogFilter = 0;
+
+    // Selected learning path: Map<code, { reason: string, priority: 1 | 2 | 3 }>
+    // priority: 1 = Zaznana vrzel pri preverjanju, 2 = Priporočeno za profil / predpogoj, 3 = Ročno dodano
+    let learningPath = new Map();
+
+    // =========================================================================
+    // 4. INITIALIZATION
+    // =========================================================================
+    function initApp() {
+      try {
+        renderProfiles();
+        renderScopes();
+        renderCatalog();
+        updateHeaderCounts();
+      } catch (err) {
+        console.error('Napaka pri inicializaciji aplikacije:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'bg-mzBlue text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-mzOrange"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. STEP 1: PROFILE SELECTION
+    // =========================================================================
+    function renderProfiles() {
+      const container = document.getElementById('profileOptions');
+      container.innerHTML = PROFILES.map(p => {
+        const isSelected = p.id === selectedProfileId;
+        return `
+          <button
+            type="button"
+            onclick="selectProfile('${p.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+              isSelected
+                ? 'border-mzBlue bg-mzBlue-light shadow-sm'
+                : 'border-slate-200 bg-white hover:border-mzBlue/40 hover:bg-mzBg'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-sm font-bold ${isSelected ? 'text-mzBlue' : 'text-mzText'}">${p.name}</span>
+              <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                isSelected ? 'border-mzBlue bg-mzBlue' : 'border-slate-300'
+              }">
+                ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+              </span>
+            </div>
+            <p class="text-xs text-mzMuted leading-relaxed">${p.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectProfile(id) {
+      selectedProfileId = id;
+      renderProfiles();
+    }
+
+    function renderScopes() {
+      const container = document.getElementById('scopeOptions');
+      if (!container) return;
+      container.innerHTML = SCOPE_OPTIONS.map(s => {
+        const isSelected = s.id === selectedScopeId;
+        return `
+          <button
+            type="button"
+            onclick="selectScope('${s.id}')"
+            class="text-left px-3.5 py-2.5 rounded-xl border-2 transition-all cursor-pointer ${
+              isSelected
+                ? 'border-mzOrange bg-mzOrange-light text-mzOrange-hover shadow-sm'
+                : 'border-slate-200 bg-white text-mzText hover:border-mzBlue/40'
+            }"
+          >
+            <div class="text-xs font-extrabold">${s.label}</div>
+            <div class="text-[11px] text-mzMuted">${s.sub}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectScope(id) {
+      selectedScopeId = id;
+      renderScopes();
+    }
+
+    function setStepIndicators(step) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`stepInd${i}`);
+        if (i === step) {
+          el.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-mzBlue text-white';
+          el.querySelector('span').className = 'w-5 h-5 rounded-full bg-white/20 flex items-center justify-center';
+        } else if (i < step) {
+          el.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-mzOrange-light text-mzOrange-hover border border-orange-200';
+          el.querySelector('span').className = 'w-5 h-5 rounded-full bg-mzOrange text-white flex items-center justify-center';
+        } else {
+          el.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-mzMuted border border-slate-200';
+          el.querySelector('span').className = 'w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center';
+        }
+      }
+    }
+
+    function startQuiz() {
+      currentQuestionIdx = 0;
+      userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      quizCompleted = false;
+      document.getElementById('quizStep1').classList.add('hidden');
+      document.getElementById('quizStep3').classList.add('hidden');
+      document.getElementById('quizStep2').classList.remove('hidden');
+      setStepIndicators(2);
+      renderQuestion();
+    }
+
+    function skipToManualPath() {
+      quizCompleted = false;
+      const profile = PROFILES.find(p => p.id === selectedProfileId);
+      if (learningPath.size === 0 && profile) {
+        profile.recommendedCodes.forEach(code => {
+          learningPath.set(code, { reason: `Priporočeno za profil: ${profile.name}`, priority: 2 });
+        });
+      }
+      document.getElementById('quizStep1').classList.add('hidden');
+      document.getElementById('quizStep2').classList.add('hidden');
+      document.getElementById('quizStep3').classList.remove('hidden');
+      document.getElementById('quizResultsSummary').classList.add('hidden');
+      setStepIndicators(3);
+      renderLearningPath();
+      renderCatalog();
+      updateHeaderCounts();
+    }
+
+    function scrollToLearningPath() {
+      const target = document.getElementById('preverjanje');
+      target.scrollIntoView({ behavior: 'smooth' });
+      if (learningPath.size > 0 && document.getElementById('quizStep3').classList.contains('hidden')) {
+        if (!quizCompleted) {
+          document.getElementById('quizStep1').classList.add('hidden');
+          document.getElementById('quizStep2').classList.add('hidden');
+          document.getElementById('quizStep3').classList.remove('hidden');
+          document.getElementById('quizResultsSummary').classList.add('hidden');
+          setStepIndicators(3);
+          renderLearningPath();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. STEP 2: QUIZ LOGIC
+    // =========================================================================
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuestionIdx];
+      document.getElementById('quizModuleBadge').textContent = MODULES[q.module].short;
+      document.getElementById('quizProgressText').textContent = `Vprašanje ${currentQuestionIdx + 1} od ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quizProgressBar').style.width = `${((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = q.question;
+      document.getElementById('quizRelatedCodes').textContent = `Povezane delavnice: ${q.codes.join(', ')}`;
+
+      const answersContainer = document.getElementById('quizAnswersList');
+      answersContainer.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = userAnswers[currentQuestionIdx] === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectAnswer(${idx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 cursor-pointer ${
+              isSelected
+                ? 'border-mzBlue bg-mzBlue-light text-mzBlue font-semibold shadow-sm'
+                : opt.unsure
+                  ? 'border-slate-200 bg-slate-50/70 text-mzMuted hover:border-slate-300'
+                  : 'border-slate-200 bg-white text-mzText hover:border-mzBlue/40 hover:bg-mzBg'
+            }"
+          >
+            <span class="w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              isSelected ? 'border-mzBlue bg-mzBlue' : 'border-slate-300'
+            }">
+              ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+            </span>
+            <span class="text-sm leading-relaxed">${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quizPrevBtn').style.visibility = currentQuestionIdx === 0 ? 'hidden' : 'visible';
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = currentQuestionIdx === QUIZ_QUESTIONS.length - 1 ? 'Prikaži rezultate in učno pot →' : 'Naprej →';
+    }
+
+    function selectAnswer(optIdx) {
+      userAnswers[currentQuestionIdx] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIdx > 0) {
+        currentQuestionIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentQuestionIdx] === null) {
+        showToast('Prosimo, izberite enega od odgovorov za nadaljevanje.');
+        return;
+      }
+      if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+        currentQuestionIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 7. STEP 3: ALGORITHM FOR PERSONALIZED LEARNING PATH
+    // =========================================================================
+    function finishQuiz() {
+      quizCompleted = true;
+      const profile = PROFILES.find(p => p.id === selectedProfileId);
+
+      // Calculate scores
+      let totalCorrect = 0;
+      const moduleStats = {
+        1: { correct: 0, total: 0 },
+        2: { correct: 0, total: 0 },
+        3: { correct: 0, total: 0 },
+        4: { correct: 0, total: 0 }
+      };
+
+      learningPath.clear();
+
+      // Priority 1: Wrong or unsure answers
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        moduleStats[q.module].total++;
+        const chosenIdx = userAnswers[idx];
+        const isCorrect = chosenIdx !== null && q.options[chosenIdx].correct;
+        if (isCorrect) {
+          totalCorrect++;
+          moduleStats[q.module].correct++;
+        } else {
+          q.codes.forEach(code => {
+            learningPath.set(code, { reason: 'Zaznana vrzel pri preverjanju znanja', priority: 1 });
+          });
+        }
+      });
+
+      // Priority 2a: Prerequisites for Priority 1 workshops
+      const p1Codes = Array.from(learningPath.keys());
+      p1Codes.forEach(code => {
+        const ws = WORKSHOPS.find(w => w.code === code);
+        if (ws && ws.prereqCodes.length > 0) {
+          ws.prereqCodes.forEach(preCode => {
+            if (!learningPath.has(preCode)) {
+              learningPath.set(preCode, { reason: `Priporočeno predznanje za ${code}`, priority: 2 });
+            }
+          });
+        }
+      });
+
+      // Priority 2b: Profile recommendations (if not already in Priority 1)
+      if (profile) {
+        profile.recommendedCodes.forEach(code => {
+          if (!learningPath.has(code)) {
+            learningPath.set(code, { reason: `Priporočeno za profil: ${profile.name}`, priority: 2 });
+          }
+        });
+      }
+
+      // Apply selected scope limit (keeping highest priority first)
+      const scopeObj = SCOPE_OPTIONS.find(s => s.id === selectedScopeId);
+      if (scopeObj && learningPath.size > scopeObj.limit) {
+        const prioritized = Array.from(learningPath.entries())
+          .map(([code, meta]) => ({ code, meta, order: WORKSHOPS.find(w => w.code === code)?.order || 99 }))
+          .sort((a, b) => (a.meta.priority - b.meta.priority) || (a.order - b.order))
+          .slice(0, scopeObj.limit);
+        learningPath = new Map(prioritized.map(x => [x.code, x.meta]));
+      }
+
+      // Render Results Dashboard
+      const overallPct = Math.round((totalCorrect / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('resultProfileName').textContent = profile ? profile.name : 'Splošni poslovni uporabnik';
+      document.getElementById('overallScorePct').textContent = `${overallPct}%`;
+      document.getElementById('overallScoreFraction').textContent = `${totalCorrect}/${QUIZ_QUESTIONS.length}`;
+
+      let summaryMsg = '';
+      if (overallPct < 50) {
+        summaryMsg = 'Zaznali smo več ključnih priložnosti za prihranek časa. Pripravili smo temeljito učno pot od osnov k naprednim orodjem.';
+      } else if (overallPct <= 80) {
+        summaryMsg = 'Imate dobro osnovo! Vaša učna pot ciljno zapolnjuje zaznane vrzeli in nadgrajuje znanje za vaš delovni profil.';
+      } else {
+        summaryMsg = 'Odlično poznavanje okolja Microsoft 365! Priporočamo ciljno nadgradnjo za napredno avtomatizacijo in AI orodja.';
+      }
+      document.getElementById('resultSummaryText').textContent = summaryMsg;
+
+      // Render 4 Module Progress Bars
+      const barsContainer = document.getElementById('moduleScoreBars');
+      barsContainer.innerHTML = [1, 2, 3, 4].map(modId => {
+        const st = moduleStats[modId];
+        const pct = Math.round((st.correct / st.total) * 100);
+        let barColor = 'bg-emerald-500';
+        let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        let statusLabel = 'Dobro znanje';
+
+        if (pct < 50) {
+          barColor = 'bg-rose-500';
+          badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+          statusLabel = 'Prioritetno';
+        } else if (pct <= 80) {
+          barColor = 'bg-mzOrange';
+          badgeClass = 'bg-mzOrange-light text-mzOrange-hover border-orange-200';
+          statusLabel = 'Priporočena nadgradnja';
+        }
+
+        return `
+          <div class="bg-mzBg rounded-2xl p-4 border border-slate-200/70">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-mzText">${MODULES[modId].short}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${statusLabel}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+              </div>
+              <span class="text-xs font-extrabold text-mzText w-10 text-right">${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Show Step 3
+      document.getElementById('quizStep1').classList.add('hidden');
+      document.getElementById('quizStep2').classList.add('hidden');
+      document.getElementById('quizStep3').classList.remove('hidden');
+      document.getElementById('quizResultsSummary').classList.remove('hidden');
+      setStepIndicators(3);
+
+      renderLearningPath();
+      renderCatalog();
+      updateHeaderCounts();
+    }
+
+    function restartQuiz() {
+      document.getElementById('quizStep3').classList.add('hidden');
+      document.getElementById('quizStep2').classList.add('hidden');
+      document.getElementById('quizStep1').classList.remove('hidden');
+      setStepIndicators(1);
+    }
+
+    // =========================================================================
+    // 8. RENDER LEARNING PATH (CHRONOLOGICALLY SORTED)
+    // =========================================================================
+    function getSortedLearningPath() {
+      return Array.from(learningPath.entries())
+        .map(([code, meta]) => {
+          const ws = WORKSHOPS.find(w => w.code === code);
+          return { ...ws, ...meta };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.order - b.order);
+    }
+
+    function renderLearningPath() {
+      const items = getSortedLearningPath();
+      const count = items.length;
+      const totalMins = count * 45;
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+
+      document.getElementById('pathCountMetric').textContent = `${count} ${count === 1 ? 'delavnica' : count === 2 ? 'delavnici' : count === 3 || count === 4 ? 'delavnice' : 'delavnic'}`;
+      document.getElementById('pathDurationMetric').textContent = `${hours} ur ${mins} min`;
+      document.getElementById('pathDurationSub').textContent = `${count} × 45 min`;
+      document.getElementById('pathPaceMetric').textContent = `${count} ${count === 1 ? 'teden' : count === 2 ? 'tedna' : count === 3 || count === 4 ? 'tedne' : 'tednov'}`;
+
+      const listEl = document.getElementById('learningPathList');
+      const emptyEl = document.getElementById('learningPathEmpty');
+
+      if (count === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = items.map((item, idx) => {
+        const visual = getWorkshopVisual(item.code);
+        const badgeStyle = item.priority === 1
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : item.priority === 2
+            ? 'bg-mzOrange-light text-mzOrange-hover border-orange-200'
+            : 'bg-mzBlue-light text-mzBlue border-blue-200';
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-mzBlue/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-card">
+            <div class="flex items-start gap-3.5">
+              <div class="relative shrink-0">
+                <div class="w-16 h-12 rounded-xl border border-slate-200/80 card-visual-grid flex items-center justify-center p-1 overflow-hidden" style="background: ${visual.bg};">
+                  ${visual.svg}
+                </div>
+                <span class="absolute -top-2 -left-2 w-6 h-6 rounded-lg bg-mzBlue text-white font-extrabold text-[11px] flex items-center justify-center shadow-sm">
+                  ${idx + 1}
+                </span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-mzBlue bg-mzBlue-light px-2 py-0.5 rounded-md">${item.code}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${item.reason}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-mzText">${item.title}</h4>
+                <p class="text-xs text-mzMuted mt-1 leading-relaxed">
+                  <strong class="text-mzText">Praktična vaja:</strong> ${item.lab}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 no-print self-end sm:self-center">
+              <button
+                onclick="openModal('${item.code}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-mzBlue bg-mzBlue-light hover:bg-blue-100 transition-colors cursor-pointer"
+              >
+                Podrobnosti
+              </button>
+              <button
+                onclick="toggleWorkshopInPath('${item.code}')"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                title="Odstrani iz učne poti"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWorkshopInPath(code) {
+      if (learningPath.has(code)) {
+        learningPath.delete(code);
+        showToast(`Delavnica ${code} odstranjena iz učne poti.`);
+      } else {
+        learningPath.set(code, { reason: 'Ročno dodano iz kataloga', priority: 3 });
+        showToast(`Delavnica ${code} dodana v učno pot.`);
+      }
+      renderLearningPath();
+      renderCatalog();
+      updateHeaderCounts();
+
+      // Update modal button if open
+      const modal = document.getElementById('workshopModal');
+      if (!modal.classList.contains('hidden') && document.getElementById('modalCode').textContent === code) {
+        updateModalPathButton(code);
+      }
+    }
+
+    function selectAllWorkshops() {
+      WORKSHOPS.forEach(w => {
+        if (!learningPath.has(w.code)) {
+          learningPath.set(w.code, { reason: 'Celotna akademija (24 delavnic)', priority: 3 });
+        }
+      });
+      renderLearningPath();
+      renderCatalog();
+      updateHeaderCounts();
+      showToast('Vseh 24 delavnic je dodanih v vašo učno pot.');
+    }
+
+    function updateHeaderCounts() {
+      const count = learningPath.size;
+      document.getElementById('headerPathCount').textContent = count;
+      document.getElementById('formPathCount').textContent = count;
+    }
+
+    function printLearningPath() {
+      const profile = PROFILES.find(p => p.id === selectedProfileId);
+      document.getElementById('printDate').textContent = `Datum: ${new Date().toLocaleDateString('sl-SI')}`;
+      document.getElementById('printProfileLabel').textContent = profile ? `Profil: ${profile.name}` : '';
+      window.print();
+    }
+
+    // =========================================================================
+    // 9. CATALOG FILTERING & RENDERING
+    // =========================================================================
+    function filterByModuleAndScroll(modId) {
+      setCatalogFilter(modId);
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setCatalogFilter(modId) {
+      activeCatalogFilter = modId;
+      document.querySelectorAll('.catalog-tab').forEach(btn => {
+        const isMatch = Number(btn.dataset.mod) === modId;
+        btn.className = isMatch
+          ? 'catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer bg-mzBlue text-white'
+          : 'catalog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-mzBg text-mzMuted hover:bg-mzBlue-light hover:text-mzBlue';
+      });
+      renderCatalog();
+    }
+
+    function resetCatalogSearch() {
+      document.getElementById('catalogSearch').value = '';
+      setCatalogFilter(0);
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById('catalogSearch').value.trim().toLowerCase();
+      const filtered = WORKSHOPS.filter(w => {
+        const matchesMod = activeCatalogFilter === 0 || w.module === activeCatalogFilter;
+        if (!matchesMod) return false;
+        if (!query) return true;
+        const haystack = `${w.code} ${w.title} ${w.desc} ${w.content.join(' ')} ${w.lab}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('catalogEmpty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(w => {
+        const inPath = learningPath.has(w.code);
+        const visual = getWorkshopVisual(w.code);
+        return `
+          <div class="bg-white rounded-2xl border ${inPath ? 'border-mzOrange ring-1 ring-mzOrange/30' : 'border-slate-200'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <!-- Illustrated Visual Banner -->
+              <div
+                onclick="openModal('${w.code}')"
+                class="relative h-[118px] px-4 py-3 border-b border-slate-100 card-visual-grid flex items-center justify-center cursor-pointer overflow-hidden"
+                style="background: ${visual.bg};"
+              >
+                <span class="absolute top-2.5 left-3 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-mzBlue text-white shadow-sm">
+                  ${w.code}
+                </span>
+                <span class="absolute top-2.5 right-3 text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 text-mzMuted border border-slate-200/70">
+                  ${visual.tool}
+                </span>
+                <div class="w-40 h-20 mt-3 transition-transform duration-300 group-hover:scale-105">
+                  ${visual.svg}
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 pb-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-semibold text-mzOrange">Sklop ${w.module}</span>
+                  <span class="text-[11px] font-medium text-mzMuted">45 min • Web</span>
+                </div>
+                <h3 class="text-base font-bold text-mzText leading-snug mb-2 group-hover:text-mzBlue transition-colors">${w.title}</h3>
+                <p class="text-xs text-mzMuted leading-relaxed line-clamp-3">${w.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/40 flex items-center justify-between gap-2">
+              <button
+                onclick="openModal('${w.code}')"
+                class="text-xs font-bold text-mzBlue hover:text-mzBlue-dark hover:underline cursor-pointer"
+              >
+                Podrobni program
+              </button>
+              <button
+                onclick="toggleWorkshopInPath('${w.code}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  inPath
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-mzOrange-light text-mzOrange-hover hover:bg-mzOrange hover:text-white'
+                }"
+              >
+                ${inPath ? '✓ V učni poti' : '+ Dodaj v učno pot'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. WORKSHOP DETAIL MODAL
+    // =========================================================================
+    function openModal(code) {
+      const w = WORKSHOPS.find(item => item.code === code);
+      if (!w) return;
+      const visual = getWorkshopVisual(w.code);
+
+      const iconWrap = document.getElementById('modalIconWrap');
+      iconWrap.style.background = visual.bg;
+      iconWrap.innerHTML = `<div class="w-12 h-10">${visual.svg}</div>`;
+
+      const banner = document.getElementById('modalVisualBanner');
+      banner.style.background = visual.bg;
+      banner.innerHTML = `<div class="w-56 h-28">${visual.svg}</div>`;
+
+      document.getElementById('modalCode').textContent = w.code;
+      document.getElementById('modalModule').textContent = MODULES[w.module].name;
+      document.getElementById('modalTitle').textContent = w.title;
+      document.getElementById('modalDesc').textContent = w.desc;
+      document.getElementById('modalAudience').textContent = w.audience;
+      document.getElementById('modalPrereq').textContent = w.prereq;
+      document.getElementById('modalLab').textContent = w.lab;
+
+      document.getElementById('modalGoals').innerHTML = w.goals.map(g => `<li>${g}</li>`).join('');
+      document.getElementById('modalContent').innerHTML = w.content.map(c => `<li>${c}</li>`).join('');
+
+      updateModalPathButton(code);
+      document.getElementById('workshopModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalPathButton(code) {
+      const btn = document.getElementById('modalTogglePathBtn');
+      const inPath = learningPath.has(code);
+      btn.onclick = () => toggleWorkshopInPath(code);
+      if (inPath) {
+        btn.textContent = '✓ V učni poti (odstrani)';
+        btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer';
+      } else {
+        btn.textContent = '+ Dodaj v učno pot';
+        btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-mzOrange text-white hover:bg-mzOrange-hover shadow-sm transition-all cursor-pointer';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('workshopModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('workshopModal').addEventListener('click', (e) => {
+      if (e.target.id === 'workshopModal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // =========================================================================
+    // 11. CONTACT & INQUIRY INTEGRATION
+    // =========================================================================
+    function buildPathSummaryText() {
+      const items = getSortedLearningPath();
+      if (items.length === 0) return '';
+      const totalMins = items.length * 45;
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const profile = PROFILES.find(p => p.id === selectedProfileId);
+
+      let text = `Pozdravljeni,\n\nzanima nas izvedba programa Microsoft Desktop Akademija za naslednjo izbrano učno pot:\n`;
+      if (profile) text += `Delovni profil: ${profile.name}\n`;
+      text += `Obseg: ${items.length} delavnic (${hours} ur ${mins} min)\n\n`;
+      items.forEach((w, idx) => {
+        text += `${idx + 1}. ${w.code}: ${w.title}\n`;
+      });
+      text += `\nProsimo za pripravo ponudbe in možnih terminov izvedbe.\nLep pozdrav`;
+      return text;
+    }
+
+    function populateInquiryFromPath() {
+      const text = buildPathSummaryText();
+      if (!text) {
+        showToast('Najprej dodajte vsaj eno delavnico v učno pot.');
+        return;
+      }
+      document.getElementById('inqMessage').value = text;
+      showToast('Izbrana učna pot je prenesena v sporočilo.');
+    }
+
+    function sendPathToInquiry() {
+      populateInquiryFromPath();
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('inqName').focus(), 500);
+    }
+
+    function copyInquiryText() {
+      const msgField = document.getElementById('inqMessage');
+      if (!msgField.value.trim()) {
+        showToast('Polje za sporočilo je prazno.');
+        return;
+      }
+      msgField.select();
+      document.execCommand('copy');
+      showToast('Besedilo povpraševanja je kopirano v odložišče.');
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const company = document.getElementById('inqCompany').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const participants = document.getElementById('inqParticipants').value.trim();
+      const message = document.getElementById('inqMessage').value.trim();
+
+      const subject = encodeURIComponent(`Povpraševanje: Microsoft Desktop Akademija – ${company}`);
+      const body = encodeURIComponent(
+        `Kontaktna oseba: ${name}\nPodjetje: ${company}\nE-pošta: ${email}\nOkvirno število udeležencev: ${participants || 'ni navedeno'}\n\n${message}`
+      );
+
+      window.location.href = `mailto:sales@housing.si?subject=${subject}&body=${body}`;
+      showToast('Odpiram e-poštni odjemalec za sales@housing.si ...');
+    }
+  </script>
+</body>
+</html>
